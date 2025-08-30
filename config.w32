@@ -1,0 +1,7 @@
+ARG_ENABLE('comport', 'comport support', 'no');
+
+if (PHP_COMPORT != 'no') {
+	AC_DEFINE('HAVE_COMPORT', 1, 'comport support enabled');
+
+	EXTENSION('comport', 'comport.c', null, '/DZEND_ENABLE_STATIC_TSRMLS_CACHE=1');
+}
