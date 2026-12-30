@@ -183,10 +183,17 @@ foreach ($v in $variants) {
         $testLog = Join-Path $vdir 'test.log'
         # Run through a .bat with redirection: PowerShell 5.1 turns native stderr (php prints an
         # SNMP MIB notice when no php.ini is loaded) into a terminating error when piped with 2>&1.
+        # PHP 8.6's run-tests.php runs tests in parallel by default (workers = CPU count).
+        # Tests 010-012 use the same COM port pair and must not run concurrently: force -j1.
+        $jobsArg = ''
+        $rtContent = Get-Content -LiteralPath $runTests.FullName -Raw
+        if ($rtContent -match 'get_default_worker_count') {
+            $jobsArg = '-j1 '
+        }
         $testBat = Join-Path $vdir 'run_tests.bat'
         $testBatLines = @(
             '@echo off',
-            ('"' + $phpExe + '" "' + $runTests.FullName + '" -p "' + $phpExe + '" -q -d "extension_dir=' + $extDir + '" -d "extension=php_comport.dll" "' + $testsDir + '" > "' + $testLog + '" 2>&1'),
+            ('"' + $phpExe + '" "' + $runTests.FullName + '" ' + $jobsArg + '-p "' + $phpExe + '" -q -d "extension_dir=' + $extDir + '" -d "extension=php_comport.dll" "' + $testsDir + '" > "' + $testLog + '" 2>&1'),
             'exit /b %ERRORLEVEL%'
         )
         Set-Content -LiteralPath $testBat -Value $testBatLines -Encoding Ascii
