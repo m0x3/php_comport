@@ -129,8 +129,10 @@ foreach ($v in $variants) {
         $runnerBat = Join-Path $vdir 'run_build.bat'
         Set-Content -LiteralPath $runnerBat -Value $runnerLines -Encoding Ascii
 
-        $p = Start-Process -FilePath 'cmd.exe' -ArgumentList '/c', ('"' + $runnerBat + '"') -Wait -PassThru -WindowStyle Hidden
-        $buildCode = $p.ExitCode
+        # Run cmd.exe directly (not Start-Process -Wait): PowerShell 5.1 -Wait waits for the whole
+        # process tree, and cl.exe leaves MSVC telemetry vctip.exe alive, which would block forever.
+        & cmd.exe /c $runnerBat
+        $buildCode = $LASTEXITCODE
         $dll = Get-ChildItem -LiteralPath $srcDir -Recurse -Filter 'php_comport.dll' | Select-Object -First 1
         if ($buildCode -ne 0 -or $null -eq $dll) { throw "build failed code=$buildCode" }
 
