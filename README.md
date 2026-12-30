@@ -5,22 +5,40 @@ PHP-расширение для Windows, которое позволяет от�
 (особенно на чтение), поэтому здесь используется Windows API напрямую: `CreateFile`, `SetCommState`,
 `SetCommTimeouts`, `ReadFile`/`WriteFile`.
 
-Текущая версия: **0.2.0**. Поддерживается **PHP 7.3** (VC15); другие версии PHP — позже.
+Текущая версия: **0.3.0**. Поддерживаются PHP **8.2–8.6** (x64 и x86, TS и NTS); для PHP **7.3** (x86 TS)
+используйте версию **0.2.0**.
+
+## Поддерживаемые версии
+
+| Версия расширения | PHP | Проверено на | Архитектуры | TS/NTS | Компилятор официальной сборки PHP |
+|---|---|---|---|---|---|
+| 0.3.0 | 8.2 | 8.2.37 | x64, x86 | TS, NTS | VS16 (MSVC 14.29) |
+| 0.3.0 | 8.3 | 8.3.38 | x64, x86 | TS, NTS | VS16 (MSVC 14.29) |
+| 0.3.0 | 8.4 | 8.4.29 | x64, x86 | TS, NTS | VS17 (MSVC 14.37+) |
+| 0.3.0 | 8.5 | 8.5.14 | x64, x86 | TS, NTS | VS17 (MSVC 14.44) |
+| 0.3.0 | 8.6 | 8.6.1 | x64, x86 | TS, NTS | VS18 (ядро MSVC 14.52) |
+| 0.2.0 | 7.3 | 7.3.33 | x86 | TS | VC15 (MSVC 14.16) |
+
+Готовые файлы для PHP 8.x: `php_comport-0.3.0-php8.X-{x64|x86}-{ts|nts}.dll` — в GitHub Releases и
+в [`releases/0.3.0/`](releases/0.3.0/) (там же `SHA256SUMS` и `RELEASE_NOTES.md`).
+
+Расширение собрано против официальной сборки указанной версии PHP (её API); патч-релизы той же ветки
+(например, 8.5.15) совместимы. Сборка расширения должна совпадать с PHP по разрядности и потоко-безопасности:
+TS-сборки PHP используют `php8ts.dll`, NTS — `php8.dll`.
 
 ## Требования
 
 - ОС Windows.
-- PHP 7.3 (VC15). Сборка расширения должна совпадать с PHP по:
-  - разрядности (`x86` или `x64`);
-  - потоко-безопасности (`TS` или `NTS`);
-  - API (`20180731` для PHP 7.3).
+- PHP из таблицы выше (официальная Windows-сборка).
 
 ## Установка
 
-1. Возьмите подходящий `php_comport.dll`: локальные копии релизов лежат в папке [`releases/`](releases/)
-   (0.1.0, 0.2.0), опубликованные — в GitHub Releases, либо соберите из исходников сами.
-2. Скопируйте его в каталог `ext` вашей сборки PHP (или укажите полный путь).
-3. Подключите в `php.ini`:
+1. Возьмите подходящий файл: локальные копии релизов лежат в [`releases/`](releases/)
+   (0.3.0 — PHP 8.2–8.6, 0.2.0 — PHP 7.3), опубликованные — в GitHub Releases,
+   либо соберите из исходников сами.
+2. Скопируйте DLL в каталог `ext` вашей сборки PHP (или укажите полный путь). Файл можно не переименовывать —
+   главное, чтобы имя в `php.ini` совпадало с именем файла.
+3. Подключите в `php.ini` (если файл переименован в `php_comport.dll`):
 
    ```ini
    extension=php_comport.dll
@@ -33,11 +51,38 @@ PHP-расширение для Windows, которое позволяет от�
    php --ri comport
    ```
 
-   В выводе `php --ri comport` должно быть `comport support => enabled` и `comport version => 0.2.0`.
+   В выводе `php --ri comport` должно быть `comport support => enabled` и `comport version => 0.3.0`
+   (`0.2.0` для сборки под PHP 7.3).
 
-### Сборка из исходников (Windows, PHP 7.3, VC15)
+### Сборка из исходников
 
-Нужны Visual Studio 2017 (toolset v141 / VC15), PHP SDK и исходники PHP 7.3:
+#### PHP 8.2–8.6: devel-пак + phpize
+
+Официальные Windows-сборки PHP поставляются вместе с devel-паком
+(`php-devel-pack-<версия>[-nts]-Win32-<vs16|vs17|vs18>-<x64|x86>.zip`), внутри которого есть заголовки,
+импорт-библиотека (`php8ts.lib` или `php8.lib`) и `phpize.bat`. Нужны Visual Studio Build Tools
+(для 8.2/8.3 — toolset v142/14.29, для 8.4–8.6 — v143/14.44; Windows SDK) и php-sdk-binary-tools
+для окружения Microsoft Visual Studio (`phpsdk-vs17-x64.bat` / `-x86`).
+
+1. Скачайте с https://windows.php.net/downloads/releases/ бинарный zip PHP и devel-пак с теми же
+   версией, `-nts` (если нужна NTS-сборка), `vsNN` и архитектурой, и распакуйте их.
+2. Скопируйте `comport.c`, `php_comport.h`, `config.w32`, `config.m4` в отдельный каталог и запустите там
+   из окружения Visual Studio (например, через `phpsdk-vs17-x64.bat -t build.bat`, для vs16 — с ключом
+   `-s 14.29`):
+
+   ```bat
+   call "<путь к devel>\phpize.bat"
+   call configure.bat --enable-comport=shared
+   nmake
+   ```
+
+3. `php_comport.dll` появится в `x64\Release_TS` (x64 TS), `x64\Release` (x64 NTS),
+   `Release_TS` (x86 TS) или `Release` (x86 NTS).
+
+Вся матрица PHP 8.2–8.6 (20 сборок) автоматически собирается и тестируется скриптом
+[`tools/windows/build_matrix.ps1`](tools/windows/build_matrix.ps1).
+
+#### PHP 7.3 (версия 0.2.0): php-sdk + php-src
 
 ```bat
 :: из каталога php-src (например, C:\php-sdk\phpdev\vc15\x86\php-7.3.33)
@@ -49,11 +94,8 @@ nmake snap
 ```
 
 `buildconf.bat` нужно запускать уже после того, как `ext\comport` скопирован в дерево исходников
-(иначе `configure.js` не увидит расширение).
-
-Собранный `php_comport.dll` и `php.exe` появляются в каталоге `Release_TS` дерева исходников
-(для x86 TS-сборки; для x64 — в `x64\Release_TS`, для NTS — в `Release` / `x64\Release`).
-Проверено на PHP 7.3.33 x86 TS (VC15, toolset v141) и Windows SDK 10.0.19041.
+(иначе `configure.js` не увидит расширение). Собранный `php_comport.dll` и `php.exe` появляются в каталоге
+`Release_TS` дерева исходников (для x86 TS; для x64 — в `x64\Release_TS`, для NTS — в `Release` / `x64\Release`).
 
 ## Функции
 
@@ -73,9 +115,18 @@ nmake snap
 
 ### Ошибки
 
-При ошибке функции возвращают `false` (или `null` при неверных аргументах, как обычно в PHP 7)
-и выдают предупреждение `E_WARNING` с префиксом имени функции (например,
-`Warning: comport_open(): Failed to open port \\.\COM7. Error: 2`). Исключения в PHP 7.3 не выбрасываются.
+Ошибки выполнения (порт не открывается, неверные параметры/таймауты/`max_bytes`, ошибки
+`SetCommState`/`SetCommTimeouts`/`ReadFile`/`WriteFile`) на всех версиях PHP дают предупреждение
+`E_WARNING` с префиксом имени функции и возврат `false`, например:
+`Warning: comport_open(): Failed to open port \\.\COM7. Error: 2`.
+
+Ошибки разбора аргументов зависят от версии PHP:
+
+- **PHP 7.3**: предупреждение `E_WARNING` и возврат `null` (как обычно в PHP 7).
+- **PHP 8.x**: исключения `TypeError` / `ArgumentCountError` с сообщением вида
+  `comport_open(): Argument #1 ($port) must be of type string, array given`; использование закрытого
+  ресурса (`comport_close($port)` повторно или любая функция с уже закрытым `$port`) выбрасывает
+  `TypeError: ...: supplied resource is not a valid comport resource`.
 
 ### comport_open
 
@@ -217,17 +268,19 @@ echo bin2hex($response), "\n";
 ## Тестирование
 
 В каталоге `tests/` лежат тесты в формате `.phpt`, которые запускаются стандартным `run-tests.php`
-из исходников PHP (из каталога с исходниками расширения):
+из исходников PHP (или из `devel\script\run-tests.php` devel-пака) из каталога с исходниками расширения:
 
 ```bat
-set TEST_PHP_EXECUTABLE=C:\php73\php.exe
-C:\php73\php.exe C:\php-src\run-tests.php -p C:\php73\php.exe -q ^
-  -d extension_dir=C:\php73\ext ^
+set TEST_PHP_EXECUTABLE=C:\php\php.exe
+C:\php\php.exe C:\php-src\run-tests.php -p C:\php\php.exe -q ^
+  -d extension_dir=C:\php\ext ^
   -d extension=php_comport.dll tests
 ```
 
-- `001-extension-loaded.phpt`, `002-open-errors.phpt`, `003-argument-errors.phpt` — не требуют
-  подключённого оборудования (проверяют загрузку, `ReflectionExtension`, ошибки аргументов и открытия).
+- `001-extension-loaded.phpt`, `002-open-errors.phpt` — не требуют оборудования (загрузка,
+  `ReflectionExtension`, ошибки открытия).
+- `003-argument-errors.phpt` — только PHP 7 (на PHP 8 пропускается); `004-php8-argument-errors.phpt` —
+  только PHP 8+ (проверяет `TypeError`/`ArgumentCountError`). На любой версии PHP выполняется ровно один из них.
 - `010-io-pair.phpt`, `011-close-and-options.phpt`, `012-stress-loop.phpt` — сквозные тесты через
   **пару виртуальных COM-портов** (например, com0com или HHD Free Virtual Serial Ports):
 
@@ -241,11 +294,29 @@ C:\php73\php.exe C:\php-src\run-tests.php -p C:\php73\php.exe -q ^
   Пара должна быть соединена «крест-накрест» (com0com по умолчанию так и делает: запись в A читается из B).
   Тесты работают только с этой парой портов и не трогают другие COM-порты.
 
-Проверено: все 6 тестов проходят на Windows 10 Enterprise LTSC 2021 x64 с PHP 7.3.33 TS x86 (VC15, toolset v141)
-и парой виртуальных COM-портов COM10 ↔ COM11 (HHD Free Virtual Serial Ports); стресс-тест 012 — 200 циклов
-open/write/read/close без роста памяти.
+**Важно для PHP 8.6:** `run-tests.php` в PHP 8.6 по умолчанию запускает тесты параллельно по числу ядер,
+а тесты 010–012 делят одну пару COM-портов. Запускайте с `-j1` (скрипт `build_matrix.ps1` делает это сам).
+
+Проверено: все 20 сборок PHP 8.2–8.6 (x64/x86 × TS/NTS) — по 6 PASS + 1 SKIP (003) + 0 FAIL; сборка 0.2.0
+для PHP 7.3.33 x86 TS — 6 PASS. Стресс-тест 012 — 200 циклов open/write/read/close без роста памяти.
+Стенд: Windows 10 Enterprise LTSC 2021 x64, пара виртуальных COM-портов COM10 ↔ COM11
+(HHD Free Virtual Serial Ports).
 
 ## Изменения
+
+### 0.3.0
+
+- Добавлена поддержка PHP **8.2–8.6** (официальные Windows-сборки): 20 сборок — x64/x86 × TS/NTS
+  для 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1.
+- Поведение ошибок приведено к PHP 8: неверные аргументы — `TypeError`/`ArgumentCountError`, закрытый
+  ресурс — `TypeError`; ошибки выполнения по-прежнему `E_WARNING` + `false`.
+- Совместимость с PHP 7.3 (x86 TS) сохранена; для неё выпущена версия 0.2.0.
+- Добавлен скрипт [`tools/windows/build_matrix.ps1`](tools/windows/build_matrix.ps1): сборка и тестирование
+  всей матрицы (20 вариантов) на официальных бинарниках + devel-паках; учитывает требования PHP к версии
+  MSVC (v142 для 8.2/8.3, v143 для 8.4–8.6) и `-j1` для `run-tests.php` в PHP 8.6.
+- Тесты: добавлен `004-php8-argument-errors.phpt` (только PHP 8+), `003-argument-errors.phpt` ограничен PHP 7,
+  `011-close-and-options.phpt` учитывает `TypeError` на PHP 8; всего 7 `.phpt`.
+- README дополнен матрицей поддерживаемых версий, инструкцией сборки через devel-пак/phpize и особенностями PHP 8.
 
 ### 0.2.0
 
