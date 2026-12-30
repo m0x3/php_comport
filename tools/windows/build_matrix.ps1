@@ -82,7 +82,7 @@ foreach ($v in $variants) {
             if (-not (Test-Path -LiteralPath $zipDest)) {
                 Write-Log "download $zipName"
                 $zipUrl = $baseUrl + $zipName
-                & curl.exe -sS -L --retry 3 -m 900 -o $zipDest $zipUrl
+                & curl.exe -sS -L --retry 3 --connect-timeout 30 --speed-time 30 --speed-limit 1024 -m 600 -o $zipDest $zipUrl
                 if ($LASTEXITCODE -ne 0) { throw "curl failed ($LASTEXITCODE) for $zipName" }
             }
         }
