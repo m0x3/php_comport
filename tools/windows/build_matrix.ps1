@@ -4,9 +4,9 @@
 #
 # Prerequisites on the build machine:
 #   C:\php_comport\project_030\php_comport  - extension sources (comport.c, php_comport.h, config.w32, config.m4, tests\)
-#   C:\php_comport\sdk2                      - php-sdk-binary-tools (phpsdk-vs17-*.bat, phpsdk-vs18-*.bat)
-#   Visual Studio Build Tools 2022 with MSVC v143 + v142 (14.29) toolsets (Windows 10 SDK)
-#   Visual Studio Build Tools 2026 with MSVC v145 toolset (for PHP 8.6 / vs18)
+#   C:\php_comport\sdk2                      - php-sdk-binary-tools (phpsdk-vs17-x64.bat / phpsdk-vs17-x86.bat)
+#   Visual Studio Build Tools 2022 with MSVC v143 (default) and v142 (14.29, for PHP 8.2/8.3) toolsets
+#   Windows 10 SDK
 #   Virtual COM port pair COM10 <-> COM11 (COMPORT_TEST_PORT_A / COMPORT_TEST_PORT_B)
 #
 # Usage:
@@ -117,25 +117,18 @@ foreach ($v in $variants) {
         $buildBat = Join-Path $vdir 'build.bat'
         Set-Content -LiteralPath $buildBat -Value $batLines -Encoding Ascii
 
-        # The compiler (linker) version of an extension DLL must not be newer than the one of the
-        # official PHP core: vs16 (8.2/8.3) -> MSVC 14.29 (v142 toolset added to VS2022 Build Tools),
-        # vs17 (8.4/8.5) -> MSVC 14.44 (v143), vs18 (8.6) -> VS2026 Build Tools.
-        $starterArgs = ''
-        if ($v.Vs -eq 'vs18') {
-            $starter = if ($v.Arch -eq 'x64') {
-                Join-Path $Base 'sdk2\phpsdk-vs18-x64.bat'
-            } else {
-                Join-Path $Base 'sdk2\phpsdk-vs18-x86.bat'
-            }
+        # PHP's Windows loader accepts an extension linked with an older MSVC than the PHP core,
+        # but rejects a newer one. Official builds: vs16 (8.2/8.3) core is MSVC 14.29, vs17
+        # (8.4/8.5) core is 14.44, vs18 (8.6) core is 14.50+. So:
+        #   vs16 -> v142 toolset (14.29), vs17/vs18 -> v143 toolset (14.44) from VS2022 Build Tools.
+        $starter = if ($v.Arch -eq 'x64') {
+            Join-Path $Base 'sdk2\phpsdk-vs17-x64.bat'
         } else {
-            $starter = if ($v.Arch -eq 'x64') {
-                Join-Path $Base 'sdk2\phpsdk-vs17-x64.bat'
-            } else {
-                Join-Path $Base 'sdk2\phpsdk-vs17-x86.bat'
-            }
-            if ($v.Vs -eq 'vs16') {
-                $starterArgs = '-s 14.29'
-            }
+            Join-Path $Base 'sdk2\phpsdk-vs17-x86.bat'
+        }
+        $starterArgs = ''
+        if ($v.Vs -eq 'vs16') {
+            $starterArgs = '-s 14.29'
         }
         $runnerLines = @(
             '@echo off',
