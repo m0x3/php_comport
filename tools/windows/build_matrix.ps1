@@ -4,8 +4,9 @@
 #
 # Prerequisites on the build machine:
 #   C:\php_comport\project_030\php_comport  - extension sources (comport.c, php_comport.h, config.w32, config.m4, tests\)
-#   C:\php_comport\sdk2                      - php-sdk-binary-tools (phpsdk-vs17-x64.bat / phpsdk-vs17-x86.bat)
-#   Visual Studio Build Tools with MSVC v143 (Windows 10 SDK) installed
+#   C:\php_comport\sdk2                      - php-sdk-binary-tools (phpsdk-vs17-*.bat, phpsdk-vs18-*.bat)
+#   Visual Studio Build Tools 2022 with MSVC v143 + v142 (14.29) toolsets (Windows 10 SDK)
+#   Visual Studio Build Tools 2026 with MSVC v145 toolset (for PHP 8.6 / vs18)
 #   Virtual COM port pair COM10 <-> COM11 (COMPORT_TEST_PORT_A / COMPORT_TEST_PORT_B)
 #
 # Usage:
@@ -116,14 +117,29 @@ foreach ($v in $variants) {
         $buildBat = Join-Path $vdir 'build.bat'
         Set-Content -LiteralPath $buildBat -Value $batLines -Encoding Ascii
 
-        $starter = if ($v.Arch -eq 'x64') {
-            Join-Path $Base 'sdk2\phpsdk-vs17-x64.bat'
+        # The compiler (linker) version of an extension DLL must not be newer than the one of the
+        # official PHP core: vs16 (8.2/8.3) -> MSVC 14.29 (v142 toolset added to VS2022 Build Tools),
+        # vs17 (8.4/8.5) -> MSVC 14.44 (v143), vs18 (8.6) -> VS2026 Build Tools.
+        $starterArgs = ''
+        if ($v.Vs -eq 'vs18') {
+            $starter = if ($v.Arch -eq 'x64') {
+                Join-Path $Base 'sdk2\phpsdk-vs18-x64.bat'
+            } else {
+                Join-Path $Base 'sdk2\phpsdk-vs18-x86.bat'
+            }
         } else {
-            Join-Path $Base 'sdk2\phpsdk-vs17-x86.bat'
+            $starter = if ($v.Arch -eq 'x64') {
+                Join-Path $Base 'sdk2\phpsdk-vs17-x64.bat'
+            } else {
+                Join-Path $Base 'sdk2\phpsdk-vs17-x86.bat'
+            }
+            if ($v.Vs -eq 'vs16') {
+                $starterArgs = '-s 14.29'
+            }
         }
         $runnerLines = @(
             '@echo off',
-            ('call "' + $starter + '" -t "' + $buildBat + '" > "' + (Join-Path $vdir 'build.log') + '" 2>&1'),
+            ('call "' + $starter + '" ' + $starterArgs + ' -t "' + $buildBat + '" > "' + (Join-Path $vdir 'build.log') + '" 2>&1'),
             'exit /b %ERRORLEVEL%'
         )
         $runnerBat = Join-Path $vdir 'run_build.bat'
@@ -173,9 +189,9 @@ foreach ($v in $variants) {
         $testCode = $LASTEXITCODE
         $testOut = if (Test-Path -LiteralPath $testLog) { Get-Content -LiteralPath $testLog -Raw } else { '' }
 
-        $pass = ([regex]::Matches($testOut, '(?m)^PASS ')).Count
-        $fail = ([regex]::Matches($testOut, '(?m)^FAIL ')).Count
-        $skip = ([regex]::Matches($testOut, '(?m)^SKIP ')).Count
+        $pass = ([regex]::Matches($testOut, '(?:^|[\r\n])PASS ')).Count
+        $fail = ([regex]::Matches($testOut, '(?:^|[\r\n])FAIL ')).Count
+        $skip = ([regex]::Matches($testOut, '(?:^|[\r\n])SKIP ')).Count
         Write-Log "TESTS $id code=$testCode PASS=$pass FAIL=$fail SKIP=$skip"
         if ($fail -gt 0) {
             $diffs = Get-ChildItem -LiteralPath $testsDir -File | Where-Object { $_.Extension -in '.diff', '.out', '.exp' }
