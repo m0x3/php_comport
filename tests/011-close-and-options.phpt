@@ -19,6 +19,24 @@ function capture(callable $fn) {
     return array($ret, $msg);
 }
 
+// Using a closed resource: PHP 7 returns false with E_WARNING, PHP 8+ throws TypeError
+function expect_closed_error($label, callable $fn, $function) {
+    $expected = $function . '(): supplied resource is not a valid comport resource';
+    if (PHP_MAJOR_VERSION >= 8) {
+        try {
+            $fn();
+            check($label, false);
+        } catch (TypeError $e) {
+            check($label, $e->getMessage() === $expected);
+        } catch (Throwable $e) {
+            check($label, false);
+        }
+        return;
+    }
+    list($ret, $err) = capture($fn);
+    check($label, $ret === false && $err === $expected);
+}
+
 $nameA = getenv('COMPORT_TEST_PORT_A');
 $nameB = getenv('COMPORT_TEST_PORT_B');
 
@@ -42,25 +60,11 @@ check('read with 200 ms timeout returns empty string', $r === '' && (microtime(t
 
 check('close A returns true', comport_close($pa) === true);
 
-list($ret, $err) = capture(function () use ($pa) { return comport_close($pa); });
-check('second close returns false', $ret === false);
-check('second close warning', $err === 'comport_close(): supplied resource is not a valid comport resource');
-
-list($ret, $err) = capture(function () use ($pa) { return comport_write($pa, 'x'); });
-check('write after close returns false', $ret === false);
-check('write after close warning', $err === 'comport_write(): supplied resource is not a valid comport resource');
-
-list($ret, $err) = capture(function () use ($pa) { return comport_read($pa, 8); });
-check('read after close returns false', $ret === false);
-check('read after close warning', $err === 'comport_read(): supplied resource is not a valid comport resource');
-
-list($ret, $err) = capture(function () use ($pa) { return comport_set_parameters($pa, 9600); });
-check('set_parameters after close returns false', $ret === false);
-check('set_parameters after close warning', $err === 'comport_set_parameters(): supplied resource is not a valid comport resource');
-
-list($ret, $err) = capture(function () use ($pa) { return comport_set_timeout($pa); });
-check('set_timeout after close returns false', $ret === false);
-check('set_timeout after close warning', $err === 'comport_set_timeout(): supplied resource is not a valid comport resource');
+expect_closed_error('second close', function () use ($pa) { return comport_close($pa); }, 'comport_close');
+expect_closed_error('write after close', function () use ($pa) { return comport_write($pa, 'x'); }, 'comport_write');
+expect_closed_error('read after close', function () use ($pa) { return comport_read($pa, 8); }, 'comport_read');
+expect_closed_error('set_parameters after close', function () use ($pa) { return comport_set_parameters($pa, 9600); }, 'comport_set_parameters');
+expect_closed_error('set_timeout after close', function () use ($pa) { return comport_set_timeout($pa); }, 'comport_set_timeout');
 
 // The handle must really be released: reopening A while the closed zval still exists works
 $pa2 = comport_open($nameA);
@@ -75,8 +79,7 @@ if (is_resource($pa2)) {
 $alias = $pa3 = comport_open($nameA);
 check('open A with alias', is_resource($pa3));
 check('close via one alias', comport_close($pa3) === true);
-list($ret, $err) = capture(function () use ($alias) { return comport_close($alias); });
-check('other alias is invalid after close', $ret === false && $err === 'comport_close(): supplied resource is not a valid comport resource');
+expect_closed_error('other alias is invalid after close', function () use ($alias) { return comport_close($alias); }, 'comport_close');
 unset($alias, $pa3);
 
 // Resource destruction closes the handle automatically
@@ -107,16 +110,11 @@ busy port warning: ok
 set_timeout with 0 for read interval: ok
 read with 200 ms timeout returns empty string: ok
 close A returns true: ok
-second close returns false: ok
-second close warning: ok
-write after close returns false: ok
-write after close warning: ok
-read after close returns false: ok
-read after close warning: ok
-set_parameters after close returns false: ok
-set_parameters after close warning: ok
-set_timeout after close returns false: ok
-set_timeout after close warning: ok
+second close: ok
+write after close: ok
+read after close: ok
+set_parameters after close: ok
+set_timeout after close: ok
 reopen A after close: ok
 reopened A can be configured: ok
 reopened A writes to B: ok

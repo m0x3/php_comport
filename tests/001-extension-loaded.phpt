@@ -49,7 +49,7 @@ comport_set_parameters: yes
 comport_set_timeout: yes
 comport_write: yes
 comport_writeb: yes
-version: 0.2.0
+version: 0.3.0
 registered: comport_close, comport_open, comport_read, comport_readb, comport_set_parameters, comport_set_timeout, comport_write, comport_writeb
 parameters: port, baud_rate, byte_size, parity, stop_bits
 required: 1

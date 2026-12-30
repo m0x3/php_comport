@@ -1,7 +1,10 @@
 --TEST--
 comport: wrong argument types and counts produce standard PHP warnings
 --SKIPIF--
-<?php if (!extension_loaded('comport')) die('skip comport extension not loaded'); ?>
+<?php
+if (!extension_loaded('comport')) die('skip comport extension not loaded');
+if (PHP_MAJOR_VERSION >= 8) die('skip PHP 7 only: PHP 8 throws TypeError/ArgumentCountError (see 004)');
+?>
 --FILE--
 <?php
 function call_capture($fn) {
