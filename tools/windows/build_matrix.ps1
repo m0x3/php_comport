@@ -79,11 +79,23 @@ foreach ($v in $variants) {
         foreach ($pair in @(@($binZip, $binName), @($devZip, $devName))) {
             $zipDest = $pair[0]
             $zipName = $pair[1]
+            $minSize = if ($zipName -like 'php-devel-pack-*') { 500000 } else { 20000000 }
+            if ((Test-Path -LiteralPath $zipDest) -and ((Get-Item -LiteralPath $zipDest).Length -lt $minSize)) {
+                Write-Log "remove broken partial $zipName"
+                Remove-Item -LiteralPath $zipDest -Force
+            }
             if (-not (Test-Path -LiteralPath $zipDest)) {
                 Write-Log "download $zipName"
                 $zipUrl = $baseUrl + $zipName
                 & curl.exe -sS -L --retry 3 --connect-timeout 30 --speed-time 30 --speed-limit 1024 -m 600 -o $zipDest $zipUrl
-                if ($LASTEXITCODE -ne 0) { throw "curl failed ($LASTEXITCODE) for $zipName" }
+                if ($LASTEXITCODE -ne 0) {
+                    if (Test-Path -LiteralPath $zipDest) { Remove-Item -LiteralPath $zipDest -Force -ErrorAction SilentlyContinue }
+                    throw "curl failed ($LASTEXITCODE) for $zipName"
+                }
+                if ((Get-Item -LiteralPath $zipDest).Length -lt $minSize) {
+                    Remove-Item -LiteralPath $zipDest -Force -ErrorAction SilentlyContinue
+                    throw "downloaded file is too small: $zipName"
+                }
             }
         }
 
