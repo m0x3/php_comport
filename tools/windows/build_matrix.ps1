@@ -134,7 +134,13 @@ foreach ($v in $variants) {
         & cmd.exe /c $runnerBat
         $buildCode = $LASTEXITCODE
         $dll = Get-ChildItem -LiteralPath $srcDir -Recurse -Filter 'php_comport.dll' | Select-Object -First 1
-        if ($buildCode -ne 0 -or $null -eq $dll) { throw "build failed code=$buildCode" }
+        if ($buildCode -ne 0 -or $null -eq $dll) {
+            $blog = Join-Path $vdir 'build.log'
+            if (Test-Path -LiteralPath $blog) {
+                Get-Content -LiteralPath $blog -Tail 25 | ForEach-Object { Write-Log ('  BUILD| ' + $_) }
+            }
+            throw "build failed code=$buildCode"
+        }
 
         $sha = (Get-FileHash -LiteralPath $dll.FullName -Algorithm SHA256).Hash
         Write-Log "BUILT $id size=$($dll.Length) sha256=$sha"
@@ -154,9 +160,18 @@ foreach ($v in $variants) {
         $env:COMPORT_TEST_PORT_B = 'COM11'
         $env:TEST_PHP_EXECUTABLE = $phpExe
         $testLog = Join-Path $vdir 'test.log'
-        $testOut = & $phpExe $runTests.FullName -p $phpExe -q -d "extension_dir=$extDir" -d "extension=php_comport.dll" $testsDir 2>&1 | Out-String
+        # Run through a .bat with redirection: PowerShell 5.1 turns native stderr (php prints an
+        # SNMP MIB notice when no php.ini is loaded) into a terminating error when piped with 2>&1.
+        $testBat = Join-Path $vdir 'run_tests.bat'
+        $testBatLines = @(
+            '@echo off',
+            ('"' + $phpExe + '" "' + $runTests.FullName + '" -p "' + $phpExe + '" -q -d "extension_dir=' + $extDir + '" -d "extension=php_comport.dll" "' + $testsDir + '" > "' + $testLog + '" 2>&1'),
+            'exit /b %ERRORLEVEL%'
+        )
+        Set-Content -LiteralPath $testBat -Value $testBatLines -Encoding Ascii
+        & cmd.exe /c $testBat
         $testCode = $LASTEXITCODE
-        Set-Content -LiteralPath $testLog -Value $testOut -Encoding UTF8
+        $testOut = if (Test-Path -LiteralPath $testLog) { Get-Content -LiteralPath $testLog -Raw } else { '' }
 
         $pass = ([regex]::Matches($testOut, '(?m)^PASS ')).Count
         $fail = ([regex]::Matches($testOut, '(?m)^FAIL ')).Count
