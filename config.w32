@@ -3,5 +3,7 @@ ARG_ENABLE('comport', 'comport support', 'no');
 if (PHP_COMPORT != 'no') {
 	AC_DEFINE('HAVE_COMPORT', 1, 'comport support enabled');
 
+	CHECK_LIB('setupapi.lib', 'comport');
+	CHECK_LIB('advapi32.lib', 'comport');
 	EXTENSION('comport', 'comport.c', null, '/DZEND_ENABLE_STATIC_TSRMLS_CACHE=1');
 }

@@ -26,11 +26,11 @@ call_capture(function () { return comport_set_parameters('not a resource'); });
 call_capture(function () { return comport_set_timeout('not a resource'); });
 ?>
 --EXPECT--
-warning: comport_open() expects exactly 1 parameter, 0 given
+warning: comport_open() expects at least 1 parameter, 0 given
 return: null
 warning: comport_open() expects parameter 1 to be string, array given
 return: null
-warning: comport_open() expects exactly 1 parameter, 2 given
+warning: comport_open() expects parameter 2 to be array, string given
 return: null
 warning: comport_close() expects parameter 1 to be resource, string given
 return: null

@@ -5,22 +5,24 @@ PHP-расширение для Windows, которое позволяет от�
 (особенно на чтение), поэтому здесь используется Windows API напрямую: `CreateFile`, `SetCommState`,
 `SetCommTimeouts`, `ReadFile`/`WriteFile`.
 
-Текущая версия: **0.3.0**. Поддерживаются PHP **8.2–8.6** (x64 и x86, TS и NTS); для PHP **7.3** (x86 TS)
-используйте версию **0.2.0**.
+Текущая версия: **0.4.0**. Поддерживаются PHP **8.2–8.6** (x64 и x86, TS и NTS) и PHP **7.3**
+(x64 и x86, TS) — всего 22 сборки.
 
 ## Поддерживаемые версии
 
-| Версия расширения | PHP | Проверено на | Архитектуры | TS/NTS | Компилятор официальной сборки PHP |
+| Версия расширения | PHP | Проверено на | Архитектуры | TS/NTS | Компилятор / toolset |
 |---|---|---|---|---|---|
-| 0.3.0 | 8.2 | 8.2.37 | x64, x86 | TS, NTS | VS16 (MSVC 14.29) |
-| 0.3.0 | 8.3 | 8.3.38 | x64, x86 | TS, NTS | VS16 (MSVC 14.29) |
-| 0.3.0 | 8.4 | 8.4.29 | x64, x86 | TS, NTS | VS17 (MSVC 14.37+) |
-| 0.3.0 | 8.5 | 8.5.14 | x64, x86 | TS, NTS | VS17 (MSVC 14.44) |
-| 0.3.0 | 8.6 | 8.6.1 | x64, x86 | TS, NTS | VS18 (ядро MSVC 14.52) |
+| 0.4.0 | 8.2 | 8.2.37 | x64, x86 | TS, NTS | VS16 (MSVC 14.29) |
+| 0.4.0 | 8.3 | 8.3.38 | x64, x86 | TS, NTS | VS16 (MSVC 14.29) |
+| 0.4.0 | 8.4 | 8.4.29 | x64, x86 | TS, NTS | VS17 (MSVC 14.37+) |
+| 0.4.0 | 8.5 | 8.5.14 | x64, x86 | TS, NTS | VS17 (MSVC 14.44) |
+| 0.4.0 | 8.6 | 8.6.1 | x64, x86 | TS, NTS | VS18 (ядро MSVC 14.52) |
+| 0.4.0 | 7.3 | 7.3.33 | x64, x86 | TS | VC15 (MSVC 14.16) |
 | 0.2.0 | 7.3 | 7.3.33 | x86 | TS | VC15 (MSVC 14.16) |
 
-Готовые файлы для PHP 8.x: `php_comport-0.3.0-php8.X-{x64|x86}-{ts|nts}.dll` — в GitHub Releases и
-в [`releases/0.3.0/`](releases/0.3.0/) (там же `SHA256SUMS` и `RELEASE_NOTES.md`).
+Готовые файлы: `php_comport-0.4.0-php8.X-{x64|x86}-{ts|nts}.dll` для PHP 8.x и
+`php_comport-0.4.0-php7.3-{x64|x86}-ts.dll` для PHP 7.3 — в GitHub Releases и
+в [`releases/0.4.0/`](releases/0.4.0/) (там же `SHA256SUMS` и `RELEASE_NOTES.md`).
 
 Расширение собрано против официальной сборки указанной версии PHP (её API); патч-релизы той же ветки
 (например, 8.5.15) совместимы. Сборка расширения должна совпадать с PHP по разрядности и потоко-безопасности:
@@ -34,7 +36,8 @@ TS-сборки PHP используют `php8ts.dll`, NTS — `php8.dll`.
 ## Установка
 
 1. Возьмите подходящий файл: локальные копии релизов лежат в [`releases/`](releases/)
-   (0.3.0 — PHP 8.2–8.6, 0.2.0 — PHP 7.3), опубликованные — в GitHub Releases,
+   (0.4.0 — PHP 8.2–8.6 и PHP 7.3 x86/x64; 0.3.0 — только PHP 8.2–8.6; 0.2.0 — только PHP 7.3 x86),
+   опубликованные — в GitHub Releases,
    либо соберите из исходников сами.
 2. Скопируйте DLL в каталог `ext` вашей сборки PHP (или укажите полный путь). Файл можно не переименовывать —
    главное, чтобы имя в `php.ini` совпадало с именем файла.
@@ -51,8 +54,7 @@ TS-сборки PHP используют `php8ts.dll`, NTS — `php8.dll`.
    php --ri comport
    ```
 
-   В выводе `php --ri comport` должно быть `comport support => enabled` и `comport version => 0.3.0`
-   (`0.2.0` для сборки под PHP 7.3).
+   В выводе `php --ri comport` должно быть `comport support => enabled` и `comport version => 0.4.0`.
 
 ### Сборка из исходников
 
@@ -80,9 +82,10 @@ TS-сборки PHP используют `php8ts.dll`, NTS — `php8.dll`.
    `Release_TS` (x86 TS) или `Release` (x86 NTS).
 
 Вся матрица PHP 8.2–8.6 (20 сборок) автоматически собирается и тестируется скриптом
-[`tools/windows/build_matrix.ps1`](tools/windows/build_matrix.ps1).
+[`tools/windows/build_matrix.ps1`](tools/windows/build_matrix.ps1). PHP 7.3 x86 TS и x64 TS собираются
+из исходников `php-7.3.33` через php-sdk (toolset v141/14.16) — см. следующий раздел.
 
-#### PHP 7.3 (версия 0.2.0): php-sdk + php-src
+#### PHP 7.3 (версия 0.4.0): php-sdk + php-src
 
 ```bat
 :: из каталога php-src (например, C:\php-sdk\phpdev\vc15\x86\php-7.3.33)
@@ -95,16 +98,26 @@ nmake snap
 
 `buildconf.bat` нужно запускать уже после того, как `ext\comport` скопирован в дерево исходников
 (иначе `configure.js` не увидит расширение). Собранный `php_comport.dll` и `php.exe` появляются в каталоге
-`Release_TS` дерева исходников (для x86 TS; для x64 — в `x64\Release_TS`, для NTS — в `Release` / `x64\Release`).
+`Release_TS` дерева исходников для x86 TS или в `x64\Release_TS` для x64 TS. Для x64 используйте
+x64-стартер `phpsdk-vs17-x64.bat`, для x86 — `phpsdk-vs17-x86.bat`; для VC15 применяйте `-s 14.16`.
+Официальные сборки 0.4.0 для PHP 7.3.33 собраны и протестированы для x86 TS и x64 TS.
 
 ## Функции
 
 | Функция | Возвращает | Назначение |
 |---|---|---|
-| `comport_open(string $port)` | `resource\|false` | Открыть порт |
+| `comport_open(string $port [, array $options = []])` | `resource\|false` | Открыть порт (опции: `flow_control`, `dtr`, `rts`, `purge`) |
 | `comport_close(resource $port)` | `bool` | Закрыть порт |
 | `comport_set_parameters(resource $port, int $baud_rate = 9600, int $byte_size = 8, int $parity = 0, int $stop_bits = 0)` | `bool` | Скорость, биты данных, чётность, стоп-биты |
-| `comport_set_timeout(resource $port, int $read_interval_timeout = 0, int $read_total_timeout_constant = 500, int $read_total_timeout_multiplier = 0, int $write_total_timeout_constant = 500, int $write_total_timeout_multiplier = 0)` | `bool` | Таймауты чтения/записи |
+| `comport_set_timeout(resource $port, ?int $read_interval_timeout = null, int $read_total_timeout_constant = 500, int $read_total_timeout_multiplier = 0, int $write_total_timeout_constant = 500, int $write_total_timeout_multiplier = 0)` | `bool` | Таймауты чтения/записи |
+| `comport_set_flow_control(resource $port, int $mode)` | `bool` | Режим контроля потока (`COMPORT_FLOW_*`) |
+| `comport_set_lines(resource $port [, ?bool $dtr = null [, ?bool $rts = null]])` | `bool` | Управление линиями DTR/RTS |
+| `comport_purge(resource $port [, bool $input = true [, bool $output = true]])` | `bool` | Очистить входной/выходной буфер (`PurgeComm`) |
+| `comport_flush(resource $port)` | `bool` | Дождаться отправки буфера (`FlushFileBuffers`) |
+| `comport_status(resource $port)` | `array\|false` | Линии, очереди, ошибки линии и флаги DCB открытого порта |
+| `comport_probe(string $port)` | `array\|false` | Активная проверка порта перед открытием (может сбросить плату!) |
+| `comport_list()` | `array\|false` | Список присутствующих COM-портов с человекочитаемыми именами |
+| `comport_last_error()` | `array\|null` | Подробности последней неудачной операции |
 | `comport_write(resource $port, string $data)` | `int\|false` | Записать строку, вернуть число записанных байт |
 | `comport_read(resource $port, int $max_bytes = 1024)` | `string\|false` | Прочитать до `max_bytes` байт |
 | `comport_writeb(resource $port, string $data)` | `int\|false` | Псевдоним `comport_write` |
@@ -132,6 +145,12 @@ nmake snap
 
 ```php
 $port = comport_open('COM7');       // или comport_open('\\.\COM7')
+$port = comport_open('COM7', [
+    'flow_control' => COMPORT_FLOW_NONE,
+    'dtr' => false,
+    'rts' => false,
+    'purge' => true,
+]);
 ```
 
 - Имя порта не должно быть пустым и слишком длинным (максимум 255 символов).
@@ -139,7 +158,25 @@ $port = comport_open('COM7');       // или comport_open('\\.\COM7')
   остальных портов).
 - После открытия применяются параметры по умолчанию: **9600, 8 бит данных, без чётности, 1 стоп-бит**
   и таймауты по умолчанию (см. `comport_set_timeout`).
-- Если порт уже открыт другим процессом или не существует — `E_WARNING` и `false`.
+- Наследуемые от драйвера/предыдущей программы флаги DCB **сбрасываются**: `fOutxCtsFlow`, `fOutxDsrFlow`,
+  `fDsrSensitivity`, `fInX`, `fOutX`, `fErrorChar`, `fNull`, `fAbortOnError`; режимы `HANDSHAKE`/`TOGGLE`
+  линий DTR/RTS переводятся в обычное `ENABLE`. По умолчанию контроль потока выключен
+  (`COMPORT_FLOW_NONE`), поэтому порт не зависнет в ожидании CTS/DSR или XOFF.
+- Опции второго аргумента (все необязательные; неизвестный ключ или неверный тип → `E_WARNING` и `false`
+  **до** открытия порта):
+  | Опция | Тип | По умолчанию | Назначение |
+  |---|---|---|---|
+  | `flow_control` | int | `COMPORT_FLOW_NONE` (0) | Режим контроля потока |
+  | `dtr` | bool | не задано (оставить состояние драйвера) | Включить/выключить DTR сразу после открытия |
+  | `rts` | bool | не задано (оставить состояние драйвера) | Включить/выключить RTS сразу после открытия |
+  | `purge` | bool | `true` | Очистить входной и выходной буферы (`PurgeComm`) после настройки |
+- Если `purge` включён и `PurgeComm` не удался — `E_WARNING` и `false`.
+- **Важно про DTR/RTS:** Win32 не позволяет задать DCB до `CreateFile`, поэтому первый импульс линий при
+  открытии порта расширение подавить не может. Опции `dtr`/`rts` применяются сразу после открытия и
+  позволяют не удерживать линии (и не получать повторный сброс при закрытии). Для полного отказа от
+  автосброса Arduino/ESP нужна аппаратная доработка (конденсатор/подтяжка на RST/EN) или настройки драйвера.
+- Если порт уже открыт другим процессом или не существует — `E_WARNING` и `false`;
+  подробности доступны через `comport_last_error()`.
 
 ### comport_close
 
@@ -175,7 +212,9 @@ comport_set_parameters($port);          // сбросить на 9600 8N1
 ### comport_set_timeout
 
 ```php
-comport_set_timeout($port, 0, 500, 0, 500, 0); // значения по умолчанию
+comport_set_timeout($port);                    // значения по умолчанию (read_interval = MAXDWORD)
+comport_set_timeout($port, null, 500, 0, 500, 0); // то же самое явно
+comport_set_timeout($port, 0, 500, 0, 500, 0); // явный 0: межсимвольный таймаут отключён
 comport_set_timeout($port, 20, 100, 0, 500, 0); // быстро выходить по межсимвольному таймауту
 ```
 
@@ -184,14 +223,15 @@ comport_set_timeout($port, 20, 100, 0, 500, 0); // быстро выходить
 
 | Параметр PHP | Поле `COMMTIMEOUTS` | По умолчанию |
 |---|---|---|
-| `$read_interval_timeout` | `ReadIntervalTimeout` | 0 → `MAXDWORD` (0xFFFFFFFF) |
+| `$read_interval_timeout` | `ReadIntervalTimeout` | не передан или `null` → `MAXDWORD` (0xFFFFFFFF); явный `0` → `0` |
 | `$read_total_timeout_constant` | `ReadTotalTimeoutConstant` | 500 |
 | `$read_total_timeout_multiplier` | `ReadTotalTimeoutMultiplier` | 0 |
 | `$write_total_timeout_constant` | `WriteTotalTimeoutConstant` | 500 |
 | `$write_total_timeout_multiplier` | `WriteTotalTimeoutMultiplier` | 0 |
 
-- Особенность совместимости: `0` в `$read_interval_timeout` означает `MAXDWORD`, как и раньше
-  (в README версии 0.1.0 это записывалось как `RIT = 0xFFFFFFFF == 0`).
+- Изменение 0.4.0: раньше `0` в `$read_interval_timeout` подменялся на `MAXDWORD`. Теперь `null` или
+  отсутствующий аргумент означают `MAXDWORD` (прежнее поведение по умолчанию), а явный `0` передаётся в
+  WinAPI как настоящий ноль (межсимвольный таймаут отключён, чтение идёт по общему таймауту).
 - Отрицательные значения и значения больше 4294967295 → `E_WARNING` и `false`.
 - Таймаут чтения: общее время = `ReadTotalTimeoutConstant + ReadTotalTimeoutMultiplier * запрошенные_байты`;
   `ReadIntervalTimeout` — максимальная пауза между байтами. Комбинация `MAXDWORD, 0, 0` возвращает
@@ -224,6 +264,113 @@ $data = comport_readb($port);       // до 1024 байт (по умолчани
   данные не пришли (это не ошибка).
 - При ошибке `ReadFile` — `E_WARNING` и `false`.
 - Если в буфере порта накопилось больше `$max_bytes`, остаток останется для следующих вызовов.
+
+### comport_set_flow_control
+
+```php
+comport_set_flow_control($port, COMPORT_FLOW_NONE);
+comport_set_flow_control($port, COMPORT_FLOW_RTS_CTS);
+```
+
+| Константа | Значение | Флаги DCB |
+|---|---|---|
+| `COMPORT_FLOW_NONE` | 0 | без контроля потока |
+| `COMPORT_FLOW_RTS_CTS` | 1 | `fOutxCtsFlow = TRUE`, `fRtsControl = RTS_CONTROL_HANDSHAKE` |
+| `COMPORT_FLOW_DSR_DTR` | 2 | `fOutxDsrFlow = TRUE`, `fDtrControl = DTR_CONTROL_HANDSHAKE` |
+| `COMPORT_FLOW_XON_XOFF` | 3 | `fInX = TRUE`, `fOutX = TRUE`, `XonChar = 0x11`, `XoffChar = 0x13` |
+
+Перед применением режима все флаги контроля потока и ошибок сбрасываются (см. `comport_open`), поэтому
+унаследованное состояние не влияет на результат. `comport_set_parameters()` эти флаги не меняет.
+
+### comport_set_lines
+
+```php
+comport_set_lines($port, false, false); // DTR off, RTS off
+comport_set_lines($port, true);         // DTR on, RTS не менять
+```
+
+`null` или пропущенный аргумент оставляет линию без изменений. Установка DTR сбрасывает
+`fOutxDsrFlow`, установка RTS — `fOutxCtsFlow` (ручное управление линией несовместимо с handshake).
+Помните: первый импульс при открытии порта уже произошёл, эта функция управляет линиями только после
+открытия.
+
+### comport_purge и comport_flush
+
+```php
+comport_purge($port);               // очистить вход и выход
+comport_purge($port, true, false);  // только входной буфер
+comport_flush($port);               // дождаться отправки выходного буфера
+```
+
+`comport_purge()` вызывает `PurgeComm(PURGE_RXCLEAR | PURGE_TXCLEAR)`. `comport_flush()` вызывает
+`FlushFileBuffers()`; если драйвер не поддерживает сброс буфера (`ERROR_INVALID_FUNCTION` /
+`ERROR_NOT_SUPPORTED`, встречается у виртуальных портов), вызов считается успешным. `comport_close()`
+автоматически не вызывает `FlushFileBuffers`, чтобы не блокироваться при проблемах с линиями — вызывайте
+`comport_flush()` перед закрытием, если нужно гарантировать отправку хвоста пакета.
+
+### comport_status
+
+```php
+$status = comport_status($port);
+```
+Возвращает массив:
+- `modem`: `cts`, `dsr`, `ring`, `dcd` (bool, `GetCommModemStatus`);
+- `queue`: `in`, `out` (байт в очередях), `cts_hold`, `dsr_hold`, `dcd_hold`, `xoff_hold`, `xoff_sent`,
+  `eof`, `tx_full` (bool, `COMSTAT` из `ClearCommError`);
+- `errors`: `mask` (сырая маска) и bool-флаги `frame`, `parity`, `overrun`, `break`, `rx_overrun`, `tx_full`;
+- `dcb`: `baud_rate`, `byte_size`, `parity`, `stop_bits`, `f_binary`, `f_parity`, `f_outx_cts_flow`,
+  `f_outx_dsr_flow`, `f_dtr_control`, `f_rts_control`, `f_in_x`, `f_out_x`, `f_error_char`, `f_null`,
+  `f_dsr_sensitivity`, `f_abort_on_error`, `f_tx_continue_on_xoff`.
+
+Вызов `ClearCommError` (внутри `comport_status`) **сбрасывает** флаги ошибок линии. Это удобно для
+диагностики «почему запись вернула 0» (например, `queue.cts_hold` + `dcb.f_outx_cts_flow`) и подсчёта
+`queue.in` без чтения данных.
+
+### comport_probe и comport_list
+
+```php
+$ports = comport_list();
+// [['port'=>'COM3', 'name'=>'USB-SERIAL CH340 (COM3)', 'hardware_id'=>'USB\\VID_1A86&PID_7523'], ...]
+
+$probe = comport_probe('COM7');
+// ['port'=>'COM7', 'exists'=>true, 'busy'=>false, 'available'=>true,
+//  'error_code'=>0, 'reason'=>null]
+```
+
+`comport_list()` перечисляет присутствующие порты через SetupAPI (`GUID_DEVCLASS_PORTS`), не открывая их:
+`port` — имя COM-порта, `name` — человекочитаемое имя устройства (`SPDRP_FRIENDLYNAME`, при отсутствии —
+имя порта), `hardware_id` — первый `SPDRP_HARDWAREID` или пустая строка. Занятость порта список не показывает.
+
+`comport_probe()` — **активная** проверка: пытается эксклюзивно открыть порт теми же флагами, что
+`comport_open()`, читает `GetCommState` и сразу закрывает. `available` означает «открылся бы сейчас»;
+между проверкой и реальным открытием порт может занять другой процесс. `reason`:
+- `null` — доступен (`error_code` = 0);
+- `busy` — `ERROR_ACCESS_DENIED` / `ERROR_SHARING_VIOLATION` (занят другим процессом или нет прав);
+- `not_found` — `ERROR_FILE_NOT_FOUND` / `ERROR_PATH_NOT_FOUND`;
+- `device_error` — устройство отвалилось/не готово (`ERROR_GEN_FAILURE`, `ERROR_DEVICE_NOT_CONNECTED`,
+  `ERROR_OPERATION_ABORTED`, `ERROR_SEM_TIMEOUT` и т.п.);
+- `error` — прочие ошибки.
+
+**Внимание:** `comport_probe()` открывает порт, поэтому может дёрнуть DTR/RTS и **перезагрузить Arduino/ESP**.
+Не используйте его для порта, который сразу откроете (лучше просто вызвать `comport_open()` и при `false`
+посмотреть `comport_last_error()`), и не сканируйте так порты с подключёнными платами в цикле.
+
+### comport_last_error
+
+```php
+$port = comport_open('COM7');
+if ($port === false) {
+    $e = comport_last_error();
+    // ['operation'=>'comport_open', 'code'=>5, 'reason'=>'busy', 'message'=>'Access is denied.']
+}
+```
+
+Хранит последнюю неудачную операцию в рамках текущего запроса (`comport_open`, `comport_read`,
+`comport_write`, `comport_set_parameters`, `comport_set_timeout`, `comport_set_flow_control`,
+`comport_set_lines`, `comport_purge`, `comport_flush`, `comport_status`, `comport_list`). Поля: `operation`,
+`code` (Win32 `GetLastError`), `reason` (та же классификация, что у `comport_probe`, включая `busy` и
+`not_found`), `message` (системное описание). Успешные вызовы ошибку не сбрасывают; `comport_probe` не
+изменяет last error. Ошибки валидации аргументов (`E_WARNING` + `false`) туда не записываются.
 
 ## Пример
 
@@ -277,11 +424,13 @@ C:\php\php.exe C:\php-src\run-tests.php -p C:\php\php.exe -q ^
   -d extension=php_comport.dll tests
 ```
 
-- `001-extension-loaded.phpt`, `002-open-errors.phpt` — не требуют оборудования (загрузка,
-  `ReflectionExtension`, ошибки открытия).
+- `001-extension-loaded.phpt`, `002-open-errors.phpt`, `005-port-info-no-pair.phpt` — не требуют
+  оборудования (загрузка, `ReflectionExtension`, ошибки открытия, `comport_list`, `comport_probe`
+  несуществующего порта, `comport_last_error`).
 - `003-argument-errors.phpt` — только PHP 7 (на PHP 8 пропускается); `004-php8-argument-errors.phpt` —
   только PHP 8+ (проверяет `TypeError`/`ArgumentCountError`). На любой версии PHP выполняется ровно один из них.
-- `010-io-pair.phpt`, `011-close-and-options.phpt`, `012-stress-loop.phpt` — сквозные тесты через
+- `010-io-pair.phpt`, `011-close-and-options.phpt`, `012-stress-loop.phpt`,
+  `013-port-check-and-status.phpt` — сквозные тесты через
   **пару виртуальных COM-портов** (например, com0com или HHD Free Virtual Serial Ports):
 
   ```bat
@@ -295,14 +444,39 @@ C:\php\php.exe C:\php-src\run-tests.php -p C:\php\php.exe -q ^
   Тесты работают только с этой парой портов и не трогают другие COM-порты.
 
 **Важно для PHP 8.6:** `run-tests.php` в PHP 8.6 по умолчанию запускает тесты параллельно по числу ядер,
-а тесты 010–012 делят одну пару COM-портов. Запускайте с `-j1` (скрипт `build_matrix.ps1` делает это сам).
+а тесты 010–013 делят одну пару COM-портов. Запускайте с `-j1` (скрипт `build_matrix.ps1` делает это сам).
 
-Проверено: все 20 сборок PHP 8.2–8.6 (x64/x86 × TS/NTS) — по 6 PASS + 1 SKIP (003) + 0 FAIL; сборка 0.2.0
-для PHP 7.3.33 x86 TS — 6 PASS. Стресс-тест 012 — 200 циклов open/write/read/close без роста памяти.
-Стенд: Windows 10 Enterprise LTSC 2021 x64, пара виртуальных COM-портов COM10 ↔ COM11
-(HHD Free Virtual Serial Ports).
+Проверено для 0.4.0: все 20 сборок PHP 8.2–8.6 (x64/x86 × TS/NTS) и обе сборки PHP 7.3.33 (x86 TS,
+x64 TS) — по **8 PASS + 1 SKIP + 0 FAIL** (SKIP: 003 на PHP 8, 004 на PHP 7.3). Стресс-тест 012 — 200 циклов
+open/write/read/close без роста памяти. Стенд: Windows 10 Enterprise LTSC 2021 x64, пара виртуальных
+COM-портов COM10 ↔ COM11 (HHD Free Virtual Serial Ports).
 
 ## Изменения
+
+### 0.4.0
+
+- Добавлены `comport_list()` (SetupAPI: `port`, человекочитаемое `name`, `hardware_id`),
+  `comport_probe()` (активная проверка `exists`/`busy`/`available`/`error_code`/`reason`),
+  `comport_last_error()` (operation/code/reason/message) и `comport_status()` (modem/queue/errors/dcb).
+- Добавлены управление потоком и линиями: `comport_set_flow_control()` с константами
+  `COMPORT_FLOW_NONE`/`RTS_CTS`/`DSR_DTR`/`XON_XOFF`, `comport_set_lines()` (DTR/RTS), а также
+  `comport_purge()` и `comport_flush()`.
+- `comport_open()` получил необязательный массив опций (`flow_control`, `dtr`, `rts`, `purge`) и теперь
+  сбрасывает унаследованные флаги DCB (контроль потока/ошибок) вместо наследования их от драйвера;
+  по умолчанию очищает буферы через `PurgeComm`. Это устраняет зависание записи из-за унаследованных
+  CTS/DSR/XON-XOFF и старые данные в буфере при открытии. Первый импульс DTR/RTS при `CreateFile`
+  подавить средствами Win32 по-прежнему нельзя (нужна аппаратная доработка); опции `dtr`/`rts`
+  применяются сразу после открытия.
+- `comport_set_timeout()`: `null`/пропущенный `$read_interval_timeout` означает `MAXDWORD` (как раньше),
+  явный `0` теперь передаётся как настоящий `0` (исправлена подмена 0 → `MAXDWORD`).
+- `comport_flush()` считает успехом `ERROR_INVALID_FUNCTION`/`ERROR_NOT_SUPPORTED` (драйверы без
+  поддержки `FlushFileBuffers`, например виртуальные порты).
+- PHP 7.3: добавлена поддержка x64 TS (в дополнение к x86 TS); версия 0.4.0 собрана и протестирована
+  на обеих разрядностях.
+- Тесты: 9 `.phpt` (добавлены `005-port-info-no-pair.phpt` и `013-port-check-and-status.phpt`),
+  обновлены проверки аргументов и версии; 22 сборки — 8 PASS + 1 SKIP + 0 FAIL.
+- README: документация новых функций, опций открытия, предупреждение о побочных эффектах `comport_probe`,
+  обновлены матрица и инструкция сборки PHP 7.3 x64.
 
 ### 0.3.0
 

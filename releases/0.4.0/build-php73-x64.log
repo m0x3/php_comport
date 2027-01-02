@@ -1,0 +1,554 @@
+[vcvarsall.bat] Environment initialized for: 'x64'
+=== BUILDCONF ===
+Rebuilding configure.js
+Now run 'configure --help'
+=== CONFIGURE ===
+PHP Version: 7.3.33
+
+Saving configure options to config.nice.bat
+Checking for cl.exe ...  <in default path>
+  Detected compiler MSVC15 (Visual C++ 2017)
+  Detected 64-bit compiler
+Checking for link.exe ...  <in default path>
+Checking for nmake.exe ...  <in default path>
+Checking for lib.exe ...  <in default path>
+Checking for bison.exe ...  <in default path>
+  Detected bison version 3.8.2
+Checking for sed.exe ...  <in default path>
+Checking for re2c.exe ...  <in default path>
+  Detected re2c version 1.1.1
+Checking for zip.exe ...  <in default path>
+Checking for lemon.exe ...  <in default path>
+Checking for 7za.exe ...  <in default path>
+Checking for mc.exe ...  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x64
+Checking for mt.exe ...  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x64
+Enabling multi process build
+
+Build dir: C:\php_comport\build\php-7.3.33-x64\x64\Release_TS
+PHP Core:  php7ts.dll and php7ts.lib
+
+Checking for wspiapi.h ...  <in default path>
+Enabling IPv6 support
+Enabling SAPI sapi\cli
+Checking for library edit_a.lib;edit.lib ... <not found>
+Checking for library setupapi.lib ... <in LIB path> SetupAPI.Lib
+Checking for library advapi32.lib ... <in LIB path> AdvAPI32.Lib
+Enabling extension ext\comport [shared]
+Enabling extension ext\date
+Enabling extension ext\pcre
+Enabling extension ext\reflection
+Enabling extension ext\spl
+Checking for timelib_config.h ...  ext/date/lib
+Enabling extension ext\standard
+
+Creating build dirs...
+Generating files...
+Generating Makefile
+Generating main/internal_functions.c
+	[content unchanged; skipping]
+Generating main/config.w32.h
+Generating phpize
+Done.
+
+
+
+Enabled extensions:
+-----------------------
+| Extension  | Mode   |
+-----------------------
+| comport    | shared |
+| date       | static |
+| pcre       | static |
+| reflection | static |
+| spl        | static |
+| standard   | static |
+-----------------------
+
+
+Enabled SAPI:
+-------------
+| Sapi Name |
+-------------
+| cli       |
+-------------
+
+
+------------------------------------------------
+|                   |                          |
+------------------------------------------------
+| Build type        | Release                  |
+| Thread Safety     | Yes                      |
+| Compiler          | MSVC15 (Visual C++ 2017) |
+| Architecture      | x64                      |
+| Optimization      | PGO disabled             |
+| Native intrinsics | SSE2                     |
+| Static analyzer   | disabled                 |
+------------------------------------------------
+
+
+Type 'nmake' to build PHP
+=== NMAKE ===
+comport.c
+zend.c
+zend_API.c
+zend_alloc.c
+zend_ast.c
+zend_builtin_functions.c
+zend_closures.c
+zend_compile.c
+zend_constants.c
+zend_cpuinfo.c
+zend_default_classes.c
+zend_exceptions.c
+zend_execute.c
+zend_execute_API.c
+Zend\zend_ast.c(263): warning C4018: >: несоответствие типов со знаком и без знака
+Zend\zend_ast.c(288): warning C4018: >: несоответствие типов со знаком и без знака
+Zend\zend_ast.c(293): warning C4018: >: несоответствие типов со знаком и без знака
+Zend\zend_alloc.c(1206): warning C4267: return: преобразование из "size_t" в "int"; возможна потеря данных
+Zend\zend_alloc.c(1208): warning C4267: =: преобразование из "size_t" в "unsigned int"; возможна потеря данных
+zend_extensions.c
+Zend\zend_builtin_functions.c(2138): warning C4018: >: несоответствие типов со знаком и без знака
+zend_float.c
+zend_gc.c
+zend_generators.c
+zend_hash.c
+zend_highlight.c
+zend_inheritance.c
+zend_ini.c
+zend_ini_parser.c
+zend_ini_scanner.c
+Zend\zend_gc.c(541): warning C4267: =: преобразование из "size_t" в "uint32_t"; возможна потеря данных
+Zend\zend_hash.c(131): warning C4146: применение унарного минуса к типу без знака; результат оставлен без знака
+Zend\zend_hash.c(132): warning C4146: применение унарного минуса к типу без знака; результат оставлен без знака
+Zend\zend_hash.c(178): warning C4146: применение унарного минуса к типу без знака; результат оставлен без знака
+Zend\zend_hash.c(271): warning C4146: применение унарного минуса к типу без знака; результат оставлен без знака
+Zend\zend_hash.c(272): warning C4146: применение унарного минуса к типу без знака; результат оставлен без знака
+Zend\zend_hash.c(317): warning C4146: применение унарного минуса к типу без знака; результат оставлен без знака
+Zend\zend_hash.c(318): warning C4146: применение унарного минуса к типу без знака; результат оставлен без знака
+Zend\zend_generators.c(281): warning C4018: <: несоответствие типов со знаком и без знака
+Zend\zend_generators.c(364): warning C4018: <: несоответствие типов со знаком и без знака
+Zend\zend_hash.c(1037): warning C4146: применение унарного минуса к типу без знака; результат оставлен без знака
+Zend\zend_hash.c(1038): warning C4146: применение унарного минуса к типу без знака; результат оставлен без знака
+zend_interfaces.c
+zend_iterators.c
+zend_language_parser.c
+zend_language_scanner.c
+zend_list.c
+zend_llist.c
+zend_multibyte.c
+zend_object_handlers.c
+zend_objects.c
+zend_objects_API.c
+zend_opcode.c
+Zend/zend_language_scanner.l(2663): warning C4267: функция: преобразование из "size_t" в "int"; возможна потеря данных (компилируется исходный файл Zend\zend_language_scanner.c)
+zend_operators.c
+zend_ptr_stack.c
+zend_smart_str.c
+zend_sort.c
+Zend\zend_opcode.c(196): warning C4018: <: несоответствие типов со знаком и без знака
+zend_sprintf.c
+zend_stack.c
+zend_stream.c
+zend_string.c
+Zend\zend_operators.c(3150): warning C4267: =: преобразование из "size_t" в "unsigned int"; возможна потеря данных
+Zend\zend_operators.c(3154): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+Zend\zend_operators.c(3161): warning C4267: =: преобразование из "size_t" в "unsigned int"; возможна потеря данных
+Zend\zend_operators.c(3173): warning C4018: <: несоответствие типов со знаком и без знака
+Zend\zend_operators.c(3207): warning C4018: <: несоответствие типов со знаком и без знака
+zend_strtod.c
+zend_ts_hash.c
+zend_variables.c
+zend_virtual_cwd.c
+zend_vm_opcodes.c
+Zend\zend_virtual_cwd.c(663): warning C4267: =: преобразование из "size_t" в "uint16_t"; возможна потеря данных
+Zend\zend_virtual_cwd.c(670): warning C4267: =: преобразование из "size_t" в "uint16_t"; возможна потеря данных
+SAPI.c
+fopen_wrappers.c
+getopt.c
+internal_functions.c
+main.c
+mergesort.c
+network.c
+output.c
+php_content_types.c
+php_ini.c
+php_open_temporary_file.c
+php_scandir.c
+php_sprintf.c
+php_syslog.c
+php_ticks.c
+reentrancy.c
+php_variables.c
+rfc1867.c
+snprintf.c
+spprintf.c
+strlcat.c
+strlcpy.c
+cast.c
+filter.c
+glob_wrapper.c
+memory.c
+mmap.c
+plain_wrapper.c
+streams.c
+transports.c
+userspace.c
+xp_socket.c
+main\streams\xp_socket.c(278): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+main\streams\streams.c(1719): warning C4267: функция: преобразование из "size_t" в "unsigned int"; возможна потеря данных
+codepage.c
+console.c
+dllmain.c
+fnmatch.c
+ftok.c
+getrusage.c
+glob.c
+globals.c
+inet.c
+ioutil.c
+nice.c
+readdir.c
+registry.c
+select.c
+sendmail.c
+sockets.c
+time.c
+winutil.c
+wsyslog.c
+TSRM.c
+tsrm_strtok_r.c
+tsrm_win32.c
+TSRM\tsrm_win32.c(117): warning C4090: return: разные квалификаторы "const"
+php_date.c
+astro.c
+dow.c
+interval.c
+parse_date.c
+parse_iso_intervals.c
+parse_tz.c
+timelib.c
+tm2unixtime.c
+unixtime2tm.c
+php_pcre.c
+ext\pcre\php_pcre.c(1195): warning C4018: <: несоответствие типов со знаком и без знака
+pcre2_chartables.c
+pcre2_auto_possess.c
+pcre2_compile.c
+pcre2_config.c
+pcre2_context.c
+pcre2_convert.c
+pcre2_dfa_match.c
+pcre2_error.c
+pcre2_extuni.c
+pcre2_find_bracket.c
+pcre2_jit_compile.c
+pcre2_maketables.c
+pcre2_match.c
+pcre2_match_data.c
+pcre2_newline.c
+pcre2_ord2utf.c
+pcre2_pattern_info.c
+pcre2_serialize.c
+pcre2_string_utils.c
+pcre2_study.c
+pcre2_substitute.c
+pcre2_substring.c
+pcre2_tables.c
+pcre2_ucd.c
+pcre2_valid_utf.c
+pcre2_xclass.c
+php_reflection.c
+ext\reflection\php_reflection.c(592): warning C4244: функция: преобразование "zend_type" в "int", возможна потеря данных
+ext\reflection\php_reflection.c(812): warning C4244: функция: преобразование "zend_type" в "int", возможна потеря данных
+ext\reflection\php_reflection.c(2147): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\reflection\php_reflection.c(2442): warning C4018: <: несоответствие типов со знаком и без знака
+ext\reflection\php_reflection.c(2897): warning C4244: функция: преобразование "zend_type" в "int", возможна потеря данных
+php_spl.c
+spl_array.c
+spl_directory.c
+spl_dllist.c
+spl_engine.c
+spl_exceptions.c
+spl_fixedarray.c
+spl_functions.c
+spl_heap.c
+spl_iterators.c
+spl_observer.c
+array.c
+assert.c
+base64.c
+basic_functions.c
+browscap.c
+crc32.c
+credits.c
+crypt.c
+crypt_blowfish.c
+crypt_freesec.c
+crypt_sha256.c
+crypt_sha512.c
+css.c
+ext\standard\array.c(3052): warning C4244: функция: преобразование "zend_long" в "uint32_t", возможна потеря данных
+ext\standard\array.c(3069): warning C4244: функция: преобразование "zend_long" в "HashPosition", возможна потеря данных
+ext\standard\array.c(3133): warning C4244: функция: преобразование "zend_long" в "HashPosition", возможна потеря данных
+ext\standard\array.c(3097): warning C4244: инициализация: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\array.c(3930): warning C4244: функция: преобразование "zend_ulong" в "uint32_t", возможна потеря данных
+cyr_convert.c
+datetime.c
+dir.c
+ext\standard\basic_functions.c(4060): warning C4244: функция: преобразование "zend_ulong" в "u_long", возможна потеря данных
+ext\standard\array.c(4326): warning C4244: функция: преобразование "zend_long" в "uint32_t", возможна потеря данных
+ext\standard\array.c(4329): warning C4244: функция: преобразование "zend_long" в "uint32_t", возможна потеря данных
+dl.c
+dns.c
+ext\standard\array.c(5850): warning C4244: =: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\array.c(5853): warning C4244: функция: преобразование "zend_long" в "uint32_t", возможна потеря данных
+ext\standard\array.c(5854): warning C4244: функция: преобразование "zend_long" в "uint32_t", возможна потеря данных
+dns_win32.c
+exec.c
+file.c
+filestat.c
+filters.c
+flock_compat.c
+formatted_print.c
+fsock.c
+ftok.c
+ext\standard\dns_win32.c(403): warning C4244: =: преобразование "zend_long" в "int", возможна потеря данных
+ftp_fopen_wrapper.c
+head.c
+ext\standard\exec.c(453): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+hrtime.c
+html.c
+http.c
+ext\standard\file.c(1822): warning C4018: <: несоответствие типов со знаком и без знака
+http_fopen_wrapper.c
+image.c
+incomplete_class.c
+info.c
+iptc.c
+lcg.c
+levenshtein.c
+link_win32.c
+ext\standard\image.c(869): warning C4267: =: преобразование из "size_t" в "unsigned int"; возможна потеря данных
+ext\standard\image.c(870): warning C4267: =: преобразование из "size_t" в "unsigned int"; возможна потеря данных
+ext\standard\image.c(1222): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+mail.c
+math.c
+md5.c
+metaphone.c
+ext\standard\info.c(65): warning C4267: return: преобразование из "size_t" в "int"; возможна потеря данных
+ext\standard\info.c(81): warning C4267: return: преобразование из "size_t" в "int"; возможна потеря данных
+ext\standard\info.c(87): warning C4267: return: преобразование из "size_t" в "int"; возможна потеря данных
+ext\standard\iptc.c(227): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\iptc.c(235): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\iptc.c(244): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\iptc.c(249): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\iptc.c(257): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\iptc.c(270): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\iptc.c(280): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\iptc.c(283): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\iptc.c(284): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\iptc.c(287): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\iptc.c(293): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\iptc.c(298): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+microtime.c
+mt_rand.c
+net.c
+pack.c
+pageinfo.c
+password.c
+php_crypt_r.c
+ext\standard\md5.c(316): warning C4267: +=: преобразование из "size_t" в "uint32_t"; возможна потеря данных
+php_fopen_wrapper.c
+proc_open.c
+quot_print.c
+ext\standard\mt_rand.c(170): warning C4244: функция: преобразование "zend_long" в "uint32_t", возможна потеря данных
+ext\standard\pack.c(301): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+ext\standard\mt_rand.c(210): warning C4244: функция: преобразование "zend_long" в "uint32_t", возможна потеря данных
+ext\standard\pack.c(490): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+ext\standard\mt_rand.c(288): warning C4244: функция: преобразование "zend_ulong" в "uint32_t", возможна потеря данных
+ext\standard\pack.c(784): warning C4244: =: преобразование "__int64" в "int", возможна потеря данных
+ext\standard\pack.c(916): warning C4244: =: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\pack.c(931): warning C4244: =: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\pack.c(959): warning C4244: =: преобразование "zend_long" в "int", возможна потеря данных
+rand.c
+random.c
+scanf.c
+sha1.c
+soundex.c
+streamsfuncs.c
+string.c
+strnatcmp.c
+ext\standard\php_fopen_wrapper.c(422): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\proc_open.c(99): warning C4267: функция: преобразование из "size_t" в "uint32_t"; возможна потеря данных
+syslog.c
+type.c
+uniqid.c
+ext\standard\scanf.c(356): warning C4244: =: преобразование "unsigned __int64" в "int", возможна потеря данных
+ext\standard\scanf.c(403): warning C4244: =: преобразование "unsigned __int64" в "int", возможна потеря данных
+ext\standard\scanf.c(712): warning C4244: =: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\rand.c(35): warning C4244: функция: преобразование "zend_long" в "uint32_t", возможна потеря данных
+url.c
+url_scanner_ex.c
+user_filters.c
+uuencode.c
+ext\standard\string.c(1135): warning C4090: функция: разные квалификаторы "const"
+var.c
+ext\standard\string.c(4869): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\string.c(4872): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+var_unserializer.c
+ext\standard\syslog.c(158): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+versioning.c
+ext\standard\syslog.c(193): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\type.c(142): warning C4244: функция: преобразование "zend_long" в "int", возможна потеря данных
+ext\standard\var_unserializer.c(359): warning C4146: применение унарного минуса к типу без знака; результат оставлен без знака
+ext\standard\var_unserializer.c(605): warning C4244: функция: преобразование "zend_long" в "uint32_t", возможна потеря данных
+ext\standard\var_unserializer.c(1355): warning C4244: функция: преобразование "zend_long" в "uint32_t", возможна потеря данных
+	rc /nologo /fo C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php7ts.dll.res /d FILE_DESCRIPTION="\"PHP Script Interpreter\""  /d FILE_NAME="\"php7ts.dll\"" /d PRODUCT_NAME="\"PHP Script Interpreter\""  /IC:\php_comport\build\php-7.3.33-x64\x64\Release_TS /d MC_INCLUDE="\"C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\wsyslog.rc\""  win32\build\template.rc
+   ╤ючфрхЄё  сшсышюЄхър C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php7ts.lib ш юс·хъЄ C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php7ts.exp
+   ╤ючфрхЄё  сшсышюЄхър C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php_comport.lib ш юс·хъЄ C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php_comport.exp
+EXT comport build complete
+php_cli.c
+php_cli_process_title.c
+php_cli_server.c
+php_http_parser.c
+ps_title.c
+   ╤ючфрхЄё  сшсышюЄхър C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php.lib ш юс·хъЄ C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php.exp
+SAPI sapi\cli build complete
+=== NMAKE SNAP ===
+
+╤ыєцхсэр  яЁюуЁрььр юсёыєцштрэш  яЁюуЁрьь Microsoft (R), тхЁёш  14.16.27054.0
+(C) ╩юЁяюЁрЎш  ╠рщъЁюёюЇЄ (Microsoft Corporation).  ┬ёх яЁртр чр∙ш∙хэ√.
+
+"C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php7ts.dll" эх эєцфрхЄё  т юсэютыхэшш
+	for %T in (php.exe) do C:\php_comport\BuildTools\VC\Tools\MSVC\14.16.27023\bin\HostX64\x64\nmake.exe /I /nologo "%T"
+
+C:\php_comport\build\php-7.3.33-x64>C:\php_comport\BuildTools\VC\Tools\MSVC\14.16.27023\bin\HostX64\x64\nmake.exe /I /nologo "php.exe" 
+SAPI sapi\cli build complete
+	for %T in (php_comport.dll) do C:\php_comport\BuildTools\VC\Tools\MSVC\14.16.27023\bin\HostX64\x64\nmake.exe /I /nologo "%T"
+
+C:\php_comport\build\php-7.3.33-x64>C:\php_comport\BuildTools\VC\Tools\MSVC\14.16.27023\bin\HostX64\x64\nmake.exe /I /nologo "php_comport.dll" 
+EXT comport build complete
+	for %T in () do C:\php_comport\BuildTools\VC\Tools\MSVC\14.16.27023\bin\HostX64\x64\nmake.exe /I /nologo "%T"
+C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php_comport.lib
+Скопировано файлов:         1.
+	"cl.exe" /nologo /FoC:\php_comport\build\php-7.3.33-x64\x64\Release_TS\ /FdC:\php_comport\build\php-7.3.33-x64\x64\Release_TS\ /FpC:\php_comport\build\php-7.3.33-x64\x64\Release_TS\ /FRC:\php_comport\build\php-7.3.33-x64\x64\Release_TS /FeC:\php_comport\build\php-7.3.33-x64\x64\Release_TS\deplister.exe win32\build\deplister.c imagehlp.lib
+deplister.c
+win32\build\deplister.c(49): warning C4090: функция: разные квалификаторы "const"
+win32\build\deplister.c(49): warning C4028: формальный параметр 2 отличается от объявления
+win32\build\deplister.c(49): warning C4028: формальный параметр 3 отличается от объявления
+win32\build\deplister.c(49): warning C4028: формальный параметр 4 отличается от объявления
+win32\build\deplister.c(49): warning C4028: формальный параметр 5 отличается от объявления
+	rd /s /q C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php-7.3.33
+Не удается найти указанный файл.
+	rd /s /q C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\pecl-7.3.33
+Не удается найти указанный файл.
+	del /f /q C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php-7.3.33-Win32-VC15-x64.zip
+Не удается найти C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php-7.3.33-Win32-VC15-x64.zip
+	del /f /q C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php-debug-pack-7.3.33-Win32-VC15-x64.zip
+Не удается найти C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php-debug-pack-7.3.33-Win32-VC15-x64.zip
+	del /f /q C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\pecl-7.3.33-Win32-VC15-x64.zip
+Не удается найти C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\pecl-7.3.33-Win32-VC15-x64.zip
+	C:\php_comport\sdk2\bin\php\do_php.bat -d date.timezone=UTC -n -dphar.readonly=0 win32/build/mkdist.php "7.3.33" "C:\php_comport\build\php-7.3.33-x64\x64\Release_TS" "C:\php_comport\build\php-7.3.33-x64\no" "php7ts.dll" "php.exe" "php_comport.dll " " " "no"
+Making dist for C:\php_comport\build\php-7.3.33-x64\x64\Release_TS
+Copying php7ts.dll from C:\php_comport\build\php-7.3.33-x64\x64\Release_TS to C:\php_comport\build\php-7.3.33-x64\x64\Release_TS/php-7.3.33
+Copying php.exe from C:\php_comport\build\php-7.3.33-x64\x64\Release_TS to C:\php_comport\build\php-7.3.33-x64\x64\Release_TS/php-7.3.33
+Copying php_comport.dll from C:\php_comport\build\php-7.3.33-x64\x64\Release_TS to C:\php_comport\build\php-7.3.33-x64\x64\Release_TS/php-7.3.33/ext
+WARNING: distro depends on setupapi.dll, but could not find it on your system
+
+Warning: copy(C:\php_comport\build\php-7.3.33-x64\no/bin/glib-2.dll): Failed to open stream: No such file or directory in C:\php_comport\build\php-7.3.33-x64\win32\build\mkdist.php on line 352
+WARNING: couldn't copy glib-2.dll into the dist dir
+Warning: copy(C:\php_comport\build\php-7.3.33-x64\no/bin/gmodule-2.dll): Failed to open stream: No such file or directory in C:\php_comport\build\php-7.3.33-x64\win32\build\mkdist.php on line 352
+WARNING: couldn't copy gmodule-2.dll into the dist dir
+Warning: copy(C:\php_comport\build\php-7.3.33-x64\no/bin/libenchant_myspell.dll): Failed to open stream: No such file or directory in C:\php_comport\build\php-7.3.33-x64\win32\build\mkdist.php on line 352
+WARNING: couldn't copy libenchant_myspell.dll into the dist dir
+Warning: copy(C:\php_comport\build\php-7.3.33-x64\no/bin/libenchant_ispell.dll): Failed to open stream: No such file or directory in C:\php_comport\build\php-7.3.33-x64\win32\build\mkdist.php on line 352
+WARNING: couldn't copy libenchant_ispell.dll into the dist dirWARNING: you don't have a snapshot template, your dist will not be complete
+Generating pharcommand.phar
+adding clicommand.inc
+adding directorygraphiterator.inc
+adding directorytreeiterator.inc
+adding invertedregexiterator.inc
+adding phar.inc
+adding pharcommand.inc
+Creating phar.phar.bat
+	cd C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php-7.3.33
+	7za.exe a ..\php-7.3.33-Win32-VC15-x64.zip .
+
+7-Zip (a) 26.03 (x86) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03
+
+Scanning the drive:
+5 folders, 15 files, 5588242 bytes (5458 KiB)
+
+Creating archive: ..\php-7.3.33-Win32-VC15-x64.zip
+
+Add new data to archive: 5 folders, 15 files, 5588242 bytes (5458 KiB)
+
+
+Files read from disk: 15
+Archive size: 1871081 bytes (1828 KiB)
+Everything is Ok
+	cd C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\pecl-7.3.33
+	7za.exe a ..\pecl-7.3.33-Win32-VC15-x64.zip .
+
+7-Zip (a) 26.03 (x86) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03
+
+Scanning the drive:
+0 files, 0 bytes
+
+Creating archive: ..\pecl-7.3.33-Win32-VC15-x64.zip
+
+Add new data to archive: 0 files, 0 bytes
+
+
+Files read from disk: 0
+Archive size: 22 bytes (1 KiB)
+Everything is Ok
+	cd C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php-test-pack-7.3.33
+	7za.exe a ..\php-test-pack-7.3.33.zip .
+
+7-Zip (a) 26.03 (x86) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03
+
+Scanning the drive:
+325 folders, 17684 files, 36548220 bytes (35 MiB)
+
+Creating archive: ..\php-test-pack-7.3.33.zip
+
+Add new data to archive: 325 folders, 17684 files, 36548220 bytes (35 MiB)
+
+
+Files read from disk: 17684
+Archive size: 15021586 bytes (15 MiB)
+Everything is Ok
+	cd C:\php_comport\build\php-7.3.33-x64\x64\Release_TS
+	7za.exe a php-debug-pack-7.3.33-Win32-VC15-x64.zip *.pdb
+
+7-Zip (a) 26.03 (x86) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03
+
+Scanning the drive:
+0 files, 0 bytes
+
+Creating archive: php-debug-pack-7.3.33-Win32-VC15-x64.zip
+
+Add new data to archive: 0 files, 0 bytes
+
+
+Files read from disk: 0
+Archive size: 22 bytes (1 KiB)
+Everything is Ok
+	7za.exe a php-devel-pack-7.3.33-Win32-VC15-x64.zip php-7.3.33-devel-VC15-x64
+
+7-Zip (a) 26.03 (x86) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03
+
+Scanning the drive:
+17 folders, 242 files, 4929295 bytes (4814 KiB)
+
+Creating archive: php-devel-pack-7.3.33-Win32-VC15-x64.zip
+
+Add new data to archive: 17 folders, 242 files, 4929295 bytes (4814 KiB)
+
+
+Files read from disk: 242
+Archive size: 852451 bytes (833 KiB)
+Everything is Ok
+	cd C:\php_comport\build\php-7.3.33-x64\x64\Release_TS

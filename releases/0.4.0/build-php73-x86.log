@@ -1,0 +1,231 @@
+[vcvarsall.bat] Environment initialized for: 'x86'
+=== BUILDCONF ===
+Rebuilding configure.js
+Now run 'configure --help'
+=== CONFIGURE ===
+PHP Version: 7.3.33
+
+Saving configure options to config.nice.bat
+Checking for cl.exe ...  <in default path>
+  Detected compiler MSVC15 (Visual C++ 2017)
+  Detected 32-bit compiler
+Checking for link.exe ...  <in default path>
+Checking for nmake.exe ...  <in default path>
+Checking for lib.exe ...  <in default path>
+Checking for bison.exe ...  <in default path>
+  Detected bison version 3.8.2
+Checking for sed.exe ...  <in default path>
+Checking for re2c.exe ...  <in default path>
+  Detected re2c version 1.1.1
+Checking for zip.exe ...  <in default path>
+Checking for lemon.exe ...  <in default path>
+Checking for 7za.exe ...  <in default path>
+Checking for mc.exe ...  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x86
+Checking for mt.exe ...  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x86
+Enabling multi process build
+
+Build dir: C:\php_comport\build\php-7.3.33\Release_TS
+PHP Core:  php7ts.dll and php7ts.lib
+
+Checking for wspiapi.h ...  <in default path>
+Enabling IPv6 support
+Enabling SAPI sapi\cli
+Checking for library edit_a.lib;edit.lib ... <not found>
+Checking for library setupapi.lib ... <in LIB path> SetupAPI.Lib
+Checking for library advapi32.lib ... <in LIB path> AdvAPI32.Lib
+Enabling extension ext\comport [shared]
+Enabling extension ext\date
+Enabling extension ext\pcre
+Enabling extension ext\reflection
+Enabling extension ext\spl
+Checking for timelib_config.h ...  ext/date/lib
+Enabling extension ext\standard
+
+Creating build dirs...
+Generating files...
+Generating Makefile
+Generating main/internal_functions.c
+	[content unchanged; skipping]
+Generating main/config.w32.h
+Generating phpize
+Done.
+
+
+
+Enabled extensions:
+-----------------------
+| Extension  | Mode   |
+-----------------------
+| comport    | shared |
+| date       | static |
+| pcre       | static |
+| reflection | static |
+| spl        | static |
+| standard   | static |
+-----------------------
+
+
+Enabled SAPI:
+-------------
+| Sapi Name |
+-------------
+| cli       |
+-------------
+
+
+------------------------------------------------
+|                   |                          |
+------------------------------------------------
+| Build type        | Release                  |
+| Thread Safety     | Yes                      |
+| Compiler          | MSVC15 (Visual C++ 2017) |
+| Architecture      | x86                      |
+| Optimization      | PGO disabled             |
+| Native intrinsics | SSE2                     |
+| Static analyzer   | disabled                 |
+------------------------------------------------
+
+
+Type 'nmake' to build PHP
+=== NMAKE ===
+comport.c
+   Создается библиотека C:\php_comport\build\php-7.3.33\Release_TS\php_comport.lib и объект C:\php_comport\build\php-7.3.33\Release_TS\php_comport.exp
+EXT comport build complete
+SAPI sapi\cli build complete
+=== NMAKE SNAP ===
+
+Служебная программа обслуживания программ Microsoft (R), версия 14.16.27054.0
+(C) Корпорация Майкрософт (Microsoft Corporation).  Все права защищены.
+
+"C:\php_comport\build\php-7.3.33\Release_TS\php7ts.dll" не нуждается в обновлении
+	for %T in (php.exe) do C:\php_comport\BuildTools\VC\Tools\MSVC\14.16.27023\bin\HostX86\x86\nmake.exe /I /nologo "%T"
+
+C:\php_comport\build\php-7.3.33>C:\php_comport\BuildTools\VC\Tools\MSVC\14.16.27023\bin\HostX86\x86\nmake.exe /I /nologo "php.exe" 
+SAPI sapi\cli build complete
+	for %T in (php_comport.dll) do C:\php_comport\BuildTools\VC\Tools\MSVC\14.16.27023\bin\HostX86\x86\nmake.exe /I /nologo "%T"
+
+C:\php_comport\build\php-7.3.33>C:\php_comport\BuildTools\VC\Tools\MSVC\14.16.27023\bin\HostX86\x86\nmake.exe /I /nologo "php_comport.dll" 
+EXT comport build complete
+	for %T in () do C:\php_comport\BuildTools\VC\Tools\MSVC\14.16.27023\bin\HostX86\x86\nmake.exe /I /nologo "%T"
+C:\php_comport\build\php-7.3.33\Release_TS\php_comport.lib
+‘Є®ЇЁа®ў ­® д ©«®ў:         1.
+	rd /s /q C:\php_comport\build\php-7.3.33\Release_TS\php-7.3.33
+	rd /s /q C:\php_comport\build\php-7.3.33\Release_TS\pecl-7.3.33
+	del /f /q C:\php_comport\build\php-7.3.33\Release_TS\php-7.3.33-Win32-VC15-x86.zip
+	del /f /q C:\php_comport\build\php-7.3.33\Release_TS\php-debug-pack-7.3.33-Win32-VC15-x86.zip
+	del /f /q C:\php_comport\build\php-7.3.33\Release_TS\pecl-7.3.33-Win32-VC15-x86.zip
+	C:\php_comport\sdk2\bin\php\do_php.bat -d date.timezone=UTC -n -dphar.readonly=0 win32/build/mkdist.php "7.3.33" "C:\php_comport\build\php-7.3.33\Release_TS" "C:\php_comport\build\php-7.3.33\no" "php7ts.dll" "php.exe" "php_comport.dll " " " "no"
+Making dist for C:\php_comport\build\php-7.3.33\Release_TS
+Copying php7ts.dll from C:\php_comport\build\php-7.3.33\Release_TS to C:\php_comport\build\php-7.3.33\Release_TS/php-7.3.33
+Copying php.exe from C:\php_comport\build\php-7.3.33\Release_TS to C:\php_comport\build\php-7.3.33\Release_TS/php-7.3.33
+Copying php_comport.dll from C:\php_comport\build\php-7.3.33\Release_TS to C:\php_comport\build\php-7.3.33\Release_TS/php-7.3.33/ext
+WARNING: distro depends on setupapi.dll, but could not find it on your system
+
+Warning: copy(C:\php_comport\build\php-7.3.33\no/bin/glib-2.dll): Failed to open stream: No such file or directory in C:\php_comport\build\php-7.3.33\win32\build\mkdist.php on line 352
+WARNING: couldn't copy glib-2.dll into the dist dir
+Warning: copy(C:\php_comport\build\php-7.3.33\no/bin/gmodule-2.dll): Failed to open stream: No such file or directory in C:\php_comport\build\php-7.3.33\win32\build\mkdist.php on line 352
+WARNING: couldn't copy gmodule-2.dll into the dist dir
+Warning: copy(C:\php_comport\build\php-7.3.33\no/bin/libenchant_myspell.dll): Failed to open stream: No such file or directory in C:\php_comport\build\php-7.3.33\win32\build\mkdist.php on line 352
+WARNING: couldn't copy libenchant_myspell.dll into the dist dir
+Warning: copy(C:\php_comport\build\php-7.3.33\no/bin/libenchant_ispell.dll): Failed to open stream: No such file or directory in C:\php_comport\build\php-7.3.33\win32\build\mkdist.php on line 352
+WARNING: couldn't copy libenchant_ispell.dll into the dist dirWARNING: you don't have a snapshot template, your dist will not be complete
+Generating pharcommand.phar
+adding clicommand.inc
+adding directorygraphiterator.inc
+adding directorytreeiterator.inc
+adding invertedregexiterator.inc
+adding phar.inc
+adding pharcommand.inc
+Creating phar.phar.bat
+	cd C:\php_comport\build\php-7.3.33\Release_TS\php-7.3.33
+	7za.exe a ..\php-7.3.33-Win32-VC15-x86.zip .
+
+7-Zip (a) 26.03 (x86) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03
+
+Scanning the drive:
+5 folders, 15 files, 4656688 bytes (4548 KiB)
+
+Creating archive: ..\php-7.3.33-Win32-VC15-x86.zip
+
+Add new data to archive: 5 folders, 15 files, 4656688 bytes (4548 KiB)
+
+
+Files read from disk: 15
+Archive size: 1640013 bytes (1602 KiB)
+Everything is Ok
+	cd C:\php_comport\build\php-7.3.33\Release_TS\pecl-7.3.33
+	7za.exe a ..\pecl-7.3.33-Win32-VC15-x86.zip .
+
+7-Zip (a) 26.03 (x86) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03
+
+Scanning the drive:
+0 files, 0 bytes
+
+Creating archive: ..\pecl-7.3.33-Win32-VC15-x86.zip
+
+Add new data to archive: 0 files, 0 bytes
+
+
+Files read from disk: 0
+Archive size: 22 bytes (1 KiB)
+Everything is Ok
+	cd C:\php_comport\build\php-7.3.33\Release_TS\php-test-pack-7.3.33
+	7za.exe a ..\php-test-pack-7.3.33.zip .
+
+7-Zip (a) 26.03 (x86) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03
+
+Open archive: ..\php-test-pack-7.3.33.zip
+--
+Path = ..\php-test-pack-7.3.33.zip
+Type = zip
+Physical Size = 15010703
+
+Scanning the drive:
+325 folders, 17708 files, 36577415 bytes (35 MiB)
+
+Updating archive: ..\php-test-pack-7.3.33.zip
+
+Add new data to archive: 325 folders, 17708 files, 36577415 bytes (35 MiB)
+
+
+Files read from disk: 17708
+Archive size: 15036068 bytes (15 MiB)
+Everything is Ok
+	cd C:\php_comport\build\php-7.3.33\Release_TS
+	7za.exe a php-debug-pack-7.3.33-Win32-VC15-x86.zip *.pdb
+
+7-Zip (a) 26.03 (x86) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03
+
+Scanning the drive:
+0 files, 0 bytes
+
+Creating archive: php-debug-pack-7.3.33-Win32-VC15-x86.zip
+
+Add new data to archive: 0 files, 0 bytes
+
+
+Files read from disk: 0
+Archive size: 22 bytes (1 KiB)
+Everything is Ok
+	7za.exe a php-devel-pack-7.3.33-Win32-VC15-x86.zip php-7.3.33-devel-VC15-x86
+
+7-Zip (a) 26.03 (x86) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03
+
+Open archive: php-devel-pack-7.3.33-Win32-VC15-x86.zip
+--
+Path = php-devel-pack-7.3.33-Win32-VC15-x86.zip
+Type = zip
+Physical Size = 852434
+
+Scanning the drive:
+17 folders, 242 files, 4935729 bytes (4821 KiB)
+
+Updating archive: php-devel-pack-7.3.33-Win32-VC15-x86.zip
+
+Add new data to archive: 17 folders, 242 files, 4935729 bytes (4821 KiB)
+
+
+Files read from disk: 242
+Archive size: 852434 bytes (833 KiB)
+Everything is Ok
+	cd C:\php_comport\build\php-7.3.33\Release_TS

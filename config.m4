@@ -12,5 +12,8 @@ if test "$PHP_COMPORT" != "no"; then
   esac
 
   AC_DEFINE(HAVE_COMPORT, 1, [ Have comport support ])
+  PHP_ADD_LIBRARY(setupapi, 1, COMPORT_SHARED_LIBADD)
+  PHP_ADD_LIBRARY(advapi32, 1, COMPORT_SHARED_LIBADD)
+  PHP_SUBST(COMPORT_SHARED_LIBADD)
   PHP_NEW_EXTENSION(comport, comport.c, $ext_shared)
 fi

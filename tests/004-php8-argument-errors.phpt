@@ -26,9 +26,9 @@ call_capture(function () { return comport_set_parameters('not a resource'); });
 call_capture(function () { return comport_set_timeout('not a resource'); });
 ?>
 --EXPECT--
-ArgumentCountError: comport_open() expects exactly 1 argument, 0 given
+ArgumentCountError: comport_open() expects at least 1 argument, 0 given
 TypeError: comport_open(): Argument #1 ($port) must be of type string, array given
-ArgumentCountError: comport_open() expects exactly 1 argument, 2 given
+TypeError: comport_open(): Argument #2 ($options) must be of type array, string given
 TypeError: comport_close(): Argument #1 ($port) must be of type resource, string given
 TypeError: comport_read(): Argument #1 ($port) must be of type resource, string given
 TypeError: comport_write(): Argument #1 ($port) must be of type resource, string given

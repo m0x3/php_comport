@@ -28,6 +28,10 @@ $registered = array_keys($ext->getFunctions());
 sort($registered);
 echo 'registered: ', implode(', ', $registered), "\n";
 
+$rf = new ReflectionFunction('comport_open');
+echo 'open parameters: ', implode(', ', array_map(function ($p) { return $p->getName(); }, $rf->getParameters())), "\n";
+echo 'open required: ', $rf->getNumberOfRequiredParameters(), "\n";
+
 $rf = new ReflectionFunction('comport_set_parameters');
 echo 'parameters: ', implode(', ', array_map(function ($p) { return $p->getName(); }, $rf->getParameters())), "\n";
 echo 'required: ', $rf->getNumberOfRequiredParameters(), "\n";
@@ -38,6 +42,8 @@ echo 'required: ', $rf->getNumberOfRequiredParameters(), "\n";
 
 $rf = new ReflectionFunction('comport_read');
 echo 'read parameters: ', implode(', ', array_map(function ($p) { return $p->getName(); }, $rf->getParameters())), "\n";
+
+echo 'flow constants: ', COMPORT_FLOW_NONE, ', ', COMPORT_FLOW_RTS_CTS, ', ', COMPORT_FLOW_DSR_DTR, ', ', COMPORT_FLOW_XON_XOFF, "\n";
 ?>
 --EXPECT--
 bool(true)
@@ -49,10 +55,13 @@ comport_set_parameters: yes
 comport_set_timeout: yes
 comport_write: yes
 comport_writeb: yes
-version: 0.3.0
-registered: comport_close, comport_open, comport_read, comport_readb, comport_set_parameters, comport_set_timeout, comport_write, comport_writeb
+version: 0.4.0
+registered: comport_close, comport_flush, comport_last_error, comport_list, comport_open, comport_probe, comport_purge, comport_read, comport_readb, comport_set_flow_control, comport_set_lines, comport_set_parameters, comport_set_timeout, comport_status, comport_write, comport_writeb
+open parameters: port, options
+open required: 1
 parameters: port, baud_rate, byte_size, parity, stop_bits
 required: 1
 timeout parameters: port, read_interval_timeout, read_total_timeout_constant, read_total_timeout_multiplier, write_total_timeout_constant, write_total_timeout_multiplier
 required: 1
 read parameters: port, max_bytes
+flow constants: 0, 1, 2, 3
