@@ -1,4 +1,4 @@
-# Builds php_comport 0.4.0 for a matrix of official Windows PHP builds (8.2 - 8.6, x64/x86, TS/NTS)
+# Builds php_comport 0.4.1 for a matrix of official Windows PHP builds (8.2 - 8.6, x64/x86, TS/NTS)
 # using the official binary zip + devel pack (phpize.bat + nmake) and runs the .phpt test suite
 # against the official php.exe of each variant.
 #
@@ -23,7 +23,7 @@ $ErrorActionPreference = 'Stop'
 $downloads = Join-Path $Base 'downloads\matrix'
 $variantsRoot = Join-Path $Base 'variants'
 $dllOut = Join-Path $variantsRoot 'dlls'
-$logFile = Join-Path $variantsRoot 'matrix-log-0.4.0.txt'
+$logFile = Join-Path $variantsRoot 'matrix-log-0.4.1.txt'
 New-Item -ItemType Directory -Force -Path $downloads, $variantsRoot, $dllOut | Out-Null
 
 function Write-Log([string]$msg) {
@@ -168,7 +168,7 @@ foreach ($v in $variants) {
 
         $extDir = Join-Path $binDir 'ext'
         Copy-Item -LiteralPath $dll.FullName -Destination (Join-Path $extDir 'php_comport.dll') -Force
-        $assetName = "php_comport-0.4.0-php$($v.Branch)-$($v.Arch)-$($v.Ts).dll"
+        $assetName = "php_comport-0.4.1-php$($v.Branch)-$($v.Arch)-$($v.Ts).dll"
         Copy-Item -LiteralPath $dll.FullName -Destination (Join-Path $dllOut $assetName) -Force
 
         $runTests = Get-ChildItem -LiteralPath $devDir -Recurse -Filter 'run-tests.php' | Select-Object -First 1

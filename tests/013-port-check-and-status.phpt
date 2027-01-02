@@ -40,8 +40,10 @@ list($ret, $err) = capture(function () use ($nameB) { return comport_open($nameB
 check('unknown option rejected', $ret === false && strpos($err, "Unknown option 'bogus'") !== false);
 list($ret, $err) = capture(function () use ($nameB) { return comport_open($nameB, array('flow_control' => 99)); });
 check('invalid flow option rejected', $ret === false && strpos($err, 'Invalid flow_control mode') !== false);
+list($ret, $err) = capture(function () use ($nameB) { return comport_open($nameB, array('read_interval_timeout' => -1)); });
+check('invalid timeout option rejected', $ret === false && strpos($err, 'Invalid read_interval_timeout value') !== false);
 
-$pa = comport_open($nameA, array('flow_control' => COMPORT_FLOW_NONE, 'purge' => true));
+$pa = comport_open($nameA, array('flow_control' => COMPORT_FLOW_NONE, 'purge' => true, 'read_interval_timeout' => null));
 $pb = comport_open($nameB);
 check('open A and B', is_resource($pa) && is_resource($pb));
 if (!is_resource($pa) || !is_resource($pb)) {
@@ -111,8 +113,17 @@ check('read after flush', comport_read($pb, 8) === 'tail');
 
 // Explicit DTR/RTS options are applied when the port is opened
 comport_close($pb);
-$pb = comport_open($nameB, array('dtr' => false, 'rts' => false, 'purge' => false));
-check('reopen B with line options', is_resource($pb));
+$pb = comport_open($nameB, array(
+    'dtr' => false,
+    'rts' => false,
+    'purge' => false,
+    'read_interval_timeout' => 20,
+    'read_total_timeout_constant' => 300,
+    'read_total_timeout_multiplier' => 0,
+    'write_total_timeout_constant' => 300,
+    'write_total_timeout_multiplier' => 0,
+));
+check('reopen B with line and timeout options', is_resource($pb));
 $statusB = comport_status($pb);
 check('open options applied DTR/RTS', $statusB['dcb']['f_dtr_control'] === 0 && $statusB['dcb']['f_rts_control'] === 0);
 
@@ -128,6 +139,7 @@ list entry has hardware id key: ok
 probe free B available: ok
 unknown option rejected: ok
 invalid flow option rejected: ok
+invalid timeout option rejected: ok
 open A and B: ok
 probe busy A reports busy: ok
 second open of A fails: ok
@@ -158,6 +170,6 @@ purge nothing rejected: ok
 write for flush: ok
 flush output: ok
 read after flush: ok
-reopen B with line options: ok
+reopen B with line and timeout options: ok
 open options applied DTR/RTS: ok
 RESULT: DONE

@@ -31,6 +31,20 @@ restore_error_handler();
 var_dump($ret, $msg !== null && strpos($msg, 'Failed to open port') !== false);
 $err = comport_last_error();
 var_dump($err['operation'], $err['reason'], is_int($err['code']) && $err['code'] > 0, is_string($err['message']) && $err['message'] !== '');
+
+// A valid PHP resource of another type is reported in last error too
+$fp = fopen(__FILE__, 'r');
+$msg = null;
+set_error_handler(function ($errno, $errstr) use (&$msg) { $msg = $errstr; return true; });
+try {
+    $ret = comport_read($fp);
+} catch (Throwable $e) {
+    // PHP 8 throws TypeError after the error has been recorded
+}
+restore_error_handler();
+fclose($fp);
+$err = comport_last_error();
+var_dump($err['operation'], $err['code'], $err['reason']);
 ?>
 --EXPECT--
 NULL
@@ -56,3 +70,6 @@ string(12) "comport_open"
 string(9) "not_found"
 bool(true)
 bool(true)
+string(12) "comport_read"
+int(0)
+string(16) "invalid_resource"

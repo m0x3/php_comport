@@ -5,24 +5,24 @@ PHP-расширение для Windows, которое позволяет от�
 (особенно на чтение), поэтому здесь используется Windows API напрямую: `CreateFile`, `SetCommState`,
 `SetCommTimeouts`, `ReadFile`/`WriteFile`.
 
-Текущая версия: **0.4.0**. Поддерживаются PHP **8.2–8.6** (x64 и x86, TS и NTS) и PHP **7.3**
+Текущая версия: **0.4.1**. Поддерживаются PHP **8.2–8.6** (x64 и x86, TS и NTS) и PHP **7.3**
 (x64 и x86, TS) — всего 22 сборки.
 
 ## Поддерживаемые версии
 
 | Версия расширения | PHP | Проверено на | Архитектуры | TS/NTS | Компилятор / toolset |
 |---|---|---|---|---|---|
-| 0.4.0 | 8.2 | 8.2.37 | x64, x86 | TS, NTS | VS16 (MSVC 14.29) |
-| 0.4.0 | 8.3 | 8.3.38 | x64, x86 | TS, NTS | VS16 (MSVC 14.29) |
-| 0.4.0 | 8.4 | 8.4.29 | x64, x86 | TS, NTS | VS17 (MSVC 14.37+) |
-| 0.4.0 | 8.5 | 8.5.14 | x64, x86 | TS, NTS | VS17 (MSVC 14.44) |
-| 0.4.0 | 8.6 | 8.6.1 | x64, x86 | TS, NTS | VS18 (ядро MSVC 14.52) |
-| 0.4.0 | 7.3 | 7.3.33 | x64, x86 | TS | VC15 (MSVC 14.16) |
+| 0.4.1 | 8.2 | 8.2.37 | x64, x86 | TS, NTS | VS16 (MSVC 14.29) |
+| 0.4.1 | 8.3 | 8.3.38 | x64, x86 | TS, NTS | VS16 (MSVC 14.29) |
+| 0.4.1 | 8.4 | 8.4.29 | x64, x86 | TS, NTS | VS17 (MSVC 14.37+) |
+| 0.4.1 | 8.5 | 8.5.14 | x64, x86 | TS, NTS | VS17 (MSVC 14.44) |
+| 0.4.1 | 8.6 | 8.6.1 | x64, x86 | TS, NTS | VS18 (ядро MSVC 14.52) |
+| 0.4.1 | 7.3 | 7.3.33 | x64, x86 | TS | VC15 (MSVC 14.16) |
 | 0.2.0 | 7.3 | 7.3.33 | x86 | TS | VC15 (MSVC 14.16) |
 
-Готовые файлы: `php_comport-0.4.0-php8.X-{x64|x86}-{ts|nts}.dll` для PHP 8.x и
-`php_comport-0.4.0-php7.3-{x64|x86}-ts.dll` для PHP 7.3 — в GitHub Releases и
-в [`releases/0.4.0/`](releases/0.4.0/) (там же `SHA256SUMS` и `RELEASE_NOTES.md`).
+Готовые файлы: `php_comport-0.4.1-php8.X-{x64|x86}-{ts|nts}.dll` для PHP 8.x и
+`php_comport-0.4.1-php7.3-{x64|x86}-ts.dll` для PHP 7.3 — в GitHub Releases и
+в [`releases/0.4.1/`](releases/0.4.1/) (там же `SHA256SUMS` и `RELEASE_NOTES.md`).
 
 Расширение собрано против официальной сборки указанной версии PHP (её API); патч-релизы той же ветки
 (например, 8.5.15) совместимы. Сборка расширения должна совпадать с PHP по разрядности и потоко-безопасности:
@@ -36,7 +36,7 @@ TS-сборки PHP используют `php8ts.dll`, NTS — `php8.dll`.
 ## Установка
 
 1. Возьмите подходящий файл: локальные копии релизов лежат в [`releases/`](releases/)
-   (0.4.0 — PHP 8.2–8.6 и PHP 7.3 x86/x64; 0.3.0 — только PHP 8.2–8.6; 0.2.0 — только PHP 7.3 x86),
+   (0.4.1 — PHP 8.2–8.6 и PHP 7.3 x86/x64; 0.4.0 — то же самое; 0.3.0 — только PHP 8.2–8.6; 0.2.0 — только PHP 7.3 x86),
    опубликованные — в GitHub Releases,
    либо соберите из исходников сами.
 2. Скопируйте DLL в каталог `ext` вашей сборки PHP (или укажите полный путь). Файл можно не переименовывать —
@@ -54,7 +54,7 @@ TS-сборки PHP используют `php8ts.dll`, NTS — `php8.dll`.
    php --ri comport
    ```
 
-   В выводе `php --ri comport` должно быть `comport support => enabled` и `comport version => 0.4.0`.
+   В выводе `php --ri comport` должно быть `comport support => enabled` и `comport version => 0.4.1`.
 
 ### Сборка из исходников
 
@@ -85,7 +85,7 @@ TS-сборки PHP используют `php8ts.dll`, NTS — `php8.dll`.
 [`tools/windows/build_matrix.ps1`](tools/windows/build_matrix.ps1). PHP 7.3 x86 TS и x64 TS собираются
 из исходников `php-7.3.33` через php-sdk (toolset v141/14.16) — см. следующий раздел.
 
-#### PHP 7.3 (версия 0.4.0): php-sdk + php-src
+#### PHP 7.3 (версия 0.4.1): php-sdk + php-src
 
 ```bat
 :: из каталога php-src (например, C:\php-sdk\phpdev\vc15\x86\php-7.3.33)
@@ -100,7 +100,7 @@ nmake snap
 (иначе `configure.js` не увидит расширение). Собранный `php_comport.dll` и `php.exe` появляются в каталоге
 `Release_TS` дерева исходников для x86 TS или в `x64\Release_TS` для x64 TS. Для x64 используйте
 x64-стартер `phpsdk-vs17-x64.bat`, для x86 — `phpsdk-vs17-x86.bat`; для VC15 применяйте `-s 14.16`.
-Официальные сборки 0.4.0 для PHP 7.3.33 собраны и протестированы для x86 TS и x64 TS.
+Официальные сборки 0.4.1 для PHP 7.3.33 собраны и протестированы для x86 TS и x64 TS.
 
 ## Функции
 
@@ -170,7 +170,18 @@ $port = comport_open('COM7', [
   | `dtr` | bool | не задано (оставить состояние драйвера) | Включить/выключить DTR сразу после открытия |
   | `rts` | bool | не задано (оставить состояние драйвера) | Включить/выключить RTS сразу после открытия |
   | `purge` | bool | `true` | Очистить входной и выходной буферы (`PurgeComm`) после настройки |
-- Если `purge` включён и `PurgeComm` не удался — `E_WARNING` и `false`.
+  | `read_interval_timeout` | int\|null | `null` → `MAXDWORD` | `ReadIntervalTimeout` (явный `0` — настоящий `0`) |
+  | `read_total_timeout_constant` | int | 500 | `ReadTotalTimeoutConstant` |
+  | `read_total_timeout_multiplier` | int | 0 | `ReadTotalTimeoutMultiplier` |
+  | `write_total_timeout_constant` | int | 500 | `WriteTotalTimeoutConstant` |
+  | `write_total_timeout_multiplier` | int | 0 | `WriteTotalTimeoutMultiplier` |
+- Если `purge` включён и `PurgeComm` вернул ошибку, отличную от `ERROR_INVALID_FUNCTION` (1) и
+  `ERROR_NOT_SUPPORTED` (50), — `E_WARNING` и `false`. Эти два кода означают, что драйвер не поддерживает
+  `PurgeComm`; открытие продолжится успешно. Явное отключение очистки — `purge => false`.
+- По умолчанию `ReadIntervalTimeout = MAXDWORD` (как у `comport_set_timeout($port)`): после прихода первого
+  байта `comport_read()` может вернуться сразу. Для чтения многобайтовых пакетов задайте межсимвольный
+  таймаут при открытии (`'read_interval_timeout' => 20`) или сразу после него:
+  `comport_set_timeout($port, 20, 500)`.
 - **Важно про DTR/RTS:** Win32 не позволяет задать DCB до `CreateFile`, поэтому первый импульс линий при
   открытии порта расширение подавить не может. Опции `dtr`/`rts` применяются сразу после открытия и
   позволяют не удерживать линии (и не получать повторный сброс при закрытии). Для полного отказа от
@@ -302,9 +313,10 @@ comport_purge($port, true, false);  // только входной буфер
 comport_flush($port);               // дождаться отправки выходного буфера
 ```
 
-`comport_purge()` вызывает `PurgeComm(PURGE_RXCLEAR | PURGE_TXCLEAR)`. `comport_flush()` вызывает
-`FlushFileBuffers()`; если драйвер не поддерживает сброс буфера (`ERROR_INVALID_FUNCTION` /
-`ERROR_NOT_SUPPORTED`, встречается у виртуальных портов), вызов считается успешным. `comport_close()`
+`comport_purge()` вызывает `PurgeComm(PURGE_RXCLEAR | PURGE_TXCLEAR)`; если драйвер не поддерживает очистку
+(`ERROR_INVALID_FUNCTION` / `ERROR_NOT_SUPPORTED`), явный вызов возвращает `false` с предупреждением.
+`comport_flush()` вызывает `FlushFileBuffers()`; для тех же кодов неподдерживаемой операции вызов считается
+успешным. В `comport_open()` ошибки `PurgeComm` с этими двумя кодами игнорируются (порт открывается). `comport_close()`
 автоматически не вызывает `FlushFileBuffers`, чтобы не блокироваться при проблемах с линиями — вызывайте
 `comport_flush()` перед закрытием, если нужно гарантировать отправку хвоста пакета.
 
@@ -368,8 +380,10 @@ if ($port === false) {
 Хранит последнюю неудачную операцию в рамках текущего запроса (`comport_open`, `comport_read`,
 `comport_write`, `comport_set_parameters`, `comport_set_timeout`, `comport_set_flow_control`,
 `comport_set_lines`, `comport_purge`, `comport_flush`, `comport_status`, `comport_list`). Поля: `operation`,
-`code` (Win32 `GetLastError`), `reason` (та же классификация, что у `comport_probe`, включая `busy` и
-`not_found`), `message` (системное описание). Успешные вызовы ошибку не сбрасывают; `comport_probe` не
+`code` (Win32 `GetLastError` или `0` для не-системных ошибок), `reason` (классификация Win32-ошибок как у
+`comport_probe`, включая `busy` и `not_found`, плюс `invalid_resource` — передан не ресурс comport или он уже
+закрыт, и `not_open` — порт не открыт), `message` (системное описание или текст ошибки). Для
+`invalid_resource`/`not_open` `code` равен `0`. Успешные вызовы ошибку не сбрасывают; `comport_probe` не
 изменяет last error. Ошибки валидации аргументов (`E_WARNING` + `false`) туда не записываются.
 
 ## Пример
@@ -446,12 +460,28 @@ C:\php\php.exe C:\php-src\run-tests.php -p C:\php\php.exe -q ^
 **Важно для PHP 8.6:** `run-tests.php` в PHP 8.6 по умолчанию запускает тесты параллельно по числу ядер,
 а тесты 010–013 делят одну пару COM-портов. Запускайте с `-j1` (скрипт `build_matrix.ps1` делает это сам).
 
-Проверено для 0.4.0: все 20 сборок PHP 8.2–8.6 (x64/x86 × TS/NTS) и обе сборки PHP 7.3.33 (x86 TS,
+Проверено для 0.4.1: все 20 сборок PHP 8.2–8.6 (x64/x86 × TS/NTS) и обе сборки PHP 7.3.33 (x86 TS,
 x64 TS) — по **8 PASS + 1 SKIP + 0 FAIL** (SKIP: 003 на PHP 8, 004 на PHP 7.3). Стресс-тест 012 — 200 циклов
 open/write/read/close без роста памяти. Стенд: Windows 10 Enterprise LTSC 2021 x64, пара виртуальных
 COM-портов COM10 ↔ COM11 (HHD Free Virtual Serial Ports).
 
 ## Изменения
+
+### 0.4.1
+
+- `comport_open()`: `PurgeComm`, вернувший `ERROR_INVALID_FUNCTION` (1) или `ERROR_NOT_SUPPORTED` (50),
+  больше не прерывает открытие порта — драйвер просто не поддерживает очистку буфера. Другие ошибки
+  `PurgeComm` по-прежнему дают `E_WARNING` и `false`; общий helper используется также в `comport_flush()`.
+- `comport_open()`: добавлены опции таймаутов `read_interval_timeout` (int|null), `read_total_timeout_constant`,
+  `read_total_timeout_multiplier`, `write_total_timeout_constant`, `write_total_timeout_multiplier`.
+  Значения по умолчанию не изменились (`MAXDWORD`, 500, 0, 500, 0); явный `0` для
+  `read_interval_timeout` — настоящий `0`.
+- `comport_last_error()`: ошибки, не связанные с Win32, теперь тоже попадают в last error:
+  `invalid_resource` (передан не ресурс comport или закрытый ресурс) и `not_open` — с `code = 0`.
+- README: пояснения про `PurgeComm` на нестандартных драйверах, про таймауты по умолчанию при открытии
+  (рекомендация `comport_set_timeout($port, 20, 500)` или опция `read_interval_timeout`) и новые причины
+  в `comport_last_error()`.
+- Пересобраны все 22 сборки (PHP 8.2–8.6 и PHP 7.3 x86/x64 TS), тесты — 8 PASS + 1 SKIP + 0 FAIL.
 
 ### 0.4.0
 

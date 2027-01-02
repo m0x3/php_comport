@@ -59,6 +59,12 @@ typedef struct {
     int dtr;                  /* -1 = leave as is, 0 = disable, 1 = enable */
     int rts;                  /* -1 = leave as is, 0 = disable, 1 = enable */
     int purge;                /* 1 = PurgeComm after open */
+    int read_interval_is_null;/* 1 = MAXDWORD */
+    zend_long read_interval;
+    zend_long read_constant;
+    zend_long read_multiplier;
+    zend_long write_constant;
+    zend_long write_multiplier;
 } php_comport_open_options;
 
 /* Resource type for opened ports */
@@ -93,6 +99,20 @@ static const char *comport_error_reason(DWORD code)
         default:
             return "error";
     }
+}
+
+static int comport_error_is_unsupported(DWORD code)
+{
+    return code == ERROR_INVALID_FUNCTION || code == ERROR_NOT_SUPPORTED;
+}
+
+static void comport_record_custom_error(const char *operation, const char *reason, const char *message)
+{
+    COMPORT_G(last_error_set) = 1;
+    COMPORT_G(last_error_code) = 0;
+    COMPORT_G(last_error_operation) = operation;
+    COMPORT_G(last_error_reason) = reason;
+    snprintf(COMPORT_G(last_error_message), sizeof(COMPORT_G(last_error_message)), "%s", message != NULL ? message : "");
 }
 
 static void comport_record_error(const char *operation, DWORD code)
@@ -295,17 +315,26 @@ static int comport_apply_timeouts(php_comport_t *comport, const char *operation,
     return SUCCESS;
 }
 
-/* Fetch and validate an opened port resource. Emits E_WARNING and returns NULL on failure. */
-static php_comport_t *comport_fetch(zval *port_res)
+/* Fetch and validate an opened port resource. Emits E_WARNING/TypeError and returns NULL on failure. */
+static php_comport_t *comport_fetch(zval *port_res, const char *operation)
 {
-    php_comport_t *comport = (php_comport_t *)zend_fetch_resource(Z_RES_P(port_res), "comport", le_comport);
+    zend_resource *res = Z_RES_P(port_res);
+    php_comport_t *comport;
 
+    if (res->type != le_comport) {
+        comport_record_custom_error(operation, "invalid_resource", "Resource is not a valid comport resource");
+        /* Let zend_fetch_resource() emit the standard warning/TypeError */
+        return (php_comport_t *)zend_fetch_resource(res, "comport", le_comport);
+    }
+
+    comport = (php_comport_t *)res->ptr;
     if (comport == NULL) {
-        /* zend_fetch_resource() has already emitted the "not a valid comport resource" warning */
-        return NULL;
+        comport_record_custom_error(operation, "invalid_resource", "Resource is not a valid comport resource");
+        return (php_comport_t *)zend_fetch_resource(res, "comport", le_comport);
     }
 
     if (!comport->is_open) {
+        comport_record_custom_error(operation, "not_open", "Port is not open");
         php_error_docref(NULL, E_WARNING, "Port is not open");
         return NULL;
     }
@@ -387,6 +416,12 @@ static int comport_parse_open_options(zval *options, php_comport_open_options *o
     opts->dtr = -1;
     opts->rts = -1;
     opts->purge = 1;
+    opts->read_interval_is_null = 1;
+    opts->read_interval = 0;
+    opts->read_constant = 500;
+    opts->read_multiplier = 0;
+    opts->write_constant = 500;
+    opts->write_multiplier = 0;
 
     if (options == NULL) {
         return SUCCESS;
@@ -435,6 +470,43 @@ static int comport_parse_open_options(zval *options, php_comport_open_options *o
                 php_error_docref(NULL, E_WARNING, "Option 'purge' must be a boolean");
                 return FAILURE;
             }
+        } else if (strcmp(ZSTR_VAL(key), "read_interval_timeout") == 0) {
+            if (Z_TYPE_P(val) == IS_NULL) {
+                opts->read_interval_is_null = 1;
+                opts->read_interval = 0;
+            } else if (Z_TYPE_P(val) == IS_LONG) {
+                if (comport_check_timeout_range("read_interval_timeout", Z_LVAL_P(val)) == FAILURE) {
+                    return FAILURE;
+                }
+                opts->read_interval_is_null = 0;
+                opts->read_interval = Z_LVAL_P(val);
+            } else {
+                php_error_docref(NULL, E_WARNING, "Option 'read_interval_timeout' must be an integer or null");
+                return FAILURE;
+            }
+        } else if (strcmp(ZSTR_VAL(key), "read_total_timeout_constant") == 0 ||
+                   strcmp(ZSTR_VAL(key), "read_total_timeout_multiplier") == 0 ||
+                   strcmp(ZSTR_VAL(key), "write_total_timeout_constant") == 0 ||
+                   strcmp(ZSTR_VAL(key), "write_total_timeout_multiplier") == 0) {
+            zend_long *dest;
+            const char *name = ZSTR_VAL(key);
+            if (strcmp(name, "read_total_timeout_constant") == 0) {
+                dest = &opts->read_constant;
+            } else if (strcmp(name, "read_total_timeout_multiplier") == 0) {
+                dest = &opts->read_multiplier;
+            } else if (strcmp(name, "write_total_timeout_constant") == 0) {
+                dest = &opts->write_constant;
+            } else {
+                dest = &opts->write_multiplier;
+            }
+            if (Z_TYPE_P(val) != IS_LONG) {
+                php_error_docref(NULL, E_WARNING, "Option '%s' must be an integer", name);
+                return FAILURE;
+            }
+            if (comport_check_timeout_range(name, Z_LVAL_P(val)) == FAILURE) {
+                return FAILURE;
+            }
+            *dest = Z_LVAL_P(val);
         } else {
             php_error_docref(NULL, E_WARNING, "Unknown option '%s'", ZSTR_VAL(key));
             return FAILURE;
@@ -520,7 +592,14 @@ static PHP_FUNCTION(comport_open)
     }
 
     /* Default timeouts: return immediately if no bytes are available, 500 ms total for read/write */
-    if (comport_apply_timeouts(comport, "comport_open", MAXDWORD, 500, 0, 500, 0) == FAILURE) {
+    if (comport_apply_timeouts(
+            comport,
+            "comport_open",
+            opts.read_interval_is_null ? MAXDWORD : (DWORD)opts.read_interval,
+            (DWORD)opts.read_constant,
+            (DWORD)opts.read_multiplier,
+            (DWORD)opts.write_constant,
+            (DWORD)opts.write_multiplier) == FAILURE) {
         CloseHandle(comport->handle);
         efree(comport);
         RETURN_FALSE;
@@ -529,11 +608,14 @@ static PHP_FUNCTION(comport_open)
     if (opts.purge) {
         if (!PurgeComm(comport->handle, PURGE_RXCLEAR | PURGE_TXCLEAR)) {
             DWORD err = GetLastError();
-            CloseHandle(comport->handle);
-            efree(comport);
-            comport_record_error("comport_open", err);
-            php_error_docref(NULL, E_WARNING, "Failed to purge port %s. Error: %lu", port_full_name, err);
-            RETURN_FALSE;
+            if (!comport_error_is_unsupported(err)) {
+                CloseHandle(comport->handle);
+                efree(comport);
+                comport_record_error("comport_open", err);
+                php_error_docref(NULL, E_WARNING, "Failed to purge port %s. Error: %lu", port_full_name, err);
+                RETURN_FALSE;
+            }
+            /* Some virtual/third-party drivers do not implement PurgeComm */
         }
     }
 
@@ -590,7 +672,7 @@ static PHP_FUNCTION(comport_set_parameters)
         Z_PARAM_LONG(stop_bits)
     ZEND_PARSE_PARAMETERS_END();
 
-    comport = comport_fetch(port_res);
+    comport = comport_fetch(port_res, "comport_set_parameters");
     if (comport == NULL) {
         RETURN_FALSE;
     }
@@ -643,7 +725,7 @@ static PHP_FUNCTION(comport_set_timeout)
         Z_PARAM_LONG(write_multiplier)
     ZEND_PARSE_PARAMETERS_END();
 
-    comport = comport_fetch(port_res);
+    comport = comport_fetch(port_res, "comport_set_timeout");
     if (comport == NULL) {
         RETURN_FALSE;
     }
@@ -685,7 +767,7 @@ static PHP_FUNCTION(comport_set_flow_control)
         Z_PARAM_LONG(mode)
     ZEND_PARSE_PARAMETERS_END();
 
-    comport = comport_fetch(port_res);
+    comport = comport_fetch(port_res, "comport_set_flow_control");
     if (comport == NULL) {
         RETURN_FALSE;
     }
@@ -729,7 +811,7 @@ static PHP_FUNCTION(comport_set_lines)
         Z_PARAM_ZVAL(rts_zv)
     ZEND_PARSE_PARAMETERS_END();
 
-    comport = comport_fetch(port_res);
+    comport = comport_fetch(port_res, "comport_set_lines");
     if (comport == NULL) {
         RETURN_FALSE;
     }
@@ -800,7 +882,7 @@ static PHP_FUNCTION(comport_purge)
         Z_PARAM_BOOL(output)
     ZEND_PARSE_PARAMETERS_END();
 
-    comport = comport_fetch(port_res);
+    comport = comport_fetch(port_res, "comport_purge");
     if (comport == NULL) {
         RETURN_FALSE;
     }
@@ -838,7 +920,7 @@ static PHP_FUNCTION(comport_flush)
         Z_PARAM_RESOURCE(port_res)
     ZEND_PARSE_PARAMETERS_END();
 
-    comport = comport_fetch(port_res);
+    comport = comport_fetch(port_res, "comport_flush");
     if (comport == NULL) {
         RETURN_FALSE;
     }
@@ -846,7 +928,7 @@ static PHP_FUNCTION(comport_flush)
     if (!FlushFileBuffers(comport->handle)) {
         DWORD err = GetLastError();
         /* Some virtual/third-party drivers do not implement FlushFileBuffers */
-        if (err == ERROR_INVALID_FUNCTION || err == ERROR_NOT_SUPPORTED) {
+        if (comport_error_is_unsupported(err)) {
             RETURN_TRUE;
         }
         comport_record_error("comport_flush", err);
@@ -874,7 +956,7 @@ static PHP_FUNCTION(comport_status)
         Z_PARAM_RESOURCE(port_res)
     ZEND_PARSE_PARAMETERS_END();
 
-    comport = comport_fetch(port_res);
+    comport = comport_fetch(port_res, "comport_status");
     if (comport == NULL) {
         RETURN_FALSE;
     }
@@ -1162,7 +1244,7 @@ static void comport_write_impl(INTERNAL_FUNCTION_PARAMETERS)
         Z_PARAM_STRING(data, data_len)
     ZEND_PARSE_PARAMETERS_END();
 
-    comport = comport_fetch(port_res);
+    comport = comport_fetch(port_res, "comport_write");
     if (comport == NULL) {
         RETURN_FALSE;
     }
@@ -1209,7 +1291,7 @@ static void comport_read_impl(INTERNAL_FUNCTION_PARAMETERS)
         Z_PARAM_LONG(max_bytes)
     ZEND_PARSE_PARAMETERS_END();
 
-    comport = comport_fetch(port_res);
+    comport = comport_fetch(port_res, "comport_read");
     if (comport == NULL) {
         RETURN_FALSE;
     }
