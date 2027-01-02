@@ -416,8 +416,8 @@ static int comport_parse_open_options(zval *options, php_comport_open_options *o
     opts->dtr = -1;
     opts->rts = -1;
     opts->purge = 1;
-    opts->read_interval_is_null = 1;
-    opts->read_interval = 0;
+    opts->read_interval_is_null = 0;
+    opts->read_interval = 20;
     opts->read_constant = 500;
     opts->read_multiplier = 0;
     opts->write_constant = 500;
@@ -517,7 +517,7 @@ static int comport_parse_open_options(zval *options, php_comport_open_options *o
 }
 
 /* {{{ proto resource comport_open(string port [, array options])
-   Open a COM port and apply default settings (9600 8N1, no flow control, 500 ms timeouts) */
+   Open a COM port and apply default settings (9600 8N1, no flow control, 20 ms interval / 500 ms total timeouts) */
 static PHP_FUNCTION(comport_open)
 {
     char *port_name = NULL;
@@ -591,7 +591,7 @@ static PHP_FUNCTION(comport_open)
         RETURN_FALSE;
     }
 
-    /* Default timeouts: return immediately if no bytes are available, 500 ms total for read/write */
+    /* Default timeouts: 20 ms inter-character gap, 500 ms total for read/write */
     if (comport_apply_timeouts(
             comport,
             "comport_open",
@@ -703,12 +703,12 @@ static PHP_FUNCTION(comport_set_parameters)
 /* }}} */
 
 /* {{{ proto bool comport_set_timeout(resource port [, ?int read_interval_timeout [, int read_total_timeout_constant [, int read_total_timeout_multiplier [, int write_total_timeout_constant [, int write_total_timeout_multiplier]]]]])
-   Set COMMTIMEOUTS. Omitted or null read_interval_timeout means MAXDWORD, explicit 0 means 0 */
+   Set COMMTIMEOUTS. Omitted read_interval_timeout means 20, null means MAXDWORD, explicit 0 means 0 */
 static PHP_FUNCTION(comport_set_timeout)
 {
     zval *port_res;
-    zend_long read_interval = 0;
-    comport_bool_t read_interval_is_null = 1;
+    zend_long read_interval = 20;
+    comport_bool_t read_interval_is_null = 0;
     zend_long read_constant = 500;
     zend_long read_multiplier = 0;
     zend_long write_constant = 500;

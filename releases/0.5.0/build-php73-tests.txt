@@ -1,0 +1,73 @@
+PHP 7.3.33 comport 0.5.0 test results
+
+==================== PHP 7.3.33 x86 TS ====================
+
+=====================================================================
+PHP         : C:\php_comport\build\php-7.3.33\Release_TS\php.exe 
+PHP_SAPI    : cli
+PHP_VERSION : 7.3.33
+ZEND_VERSION: 3.3.33
+PHP_OS      : WINNT - Windows NT DESKTOP-2R1TRAV 10.0 build 19044 (Windows 10) i586
+INI actual  : C:\php_comport\build\php-7.3.33
+More .INIs  :   
+CWD         : C:\php_comport\build\php-7.3.33
+Extra dirs  : 
+VALGRIND    : Not used
+=====================================================================
+Running selected tests.
+TEST 1/10 [C:\php_comport\build\php-7.3.33\ext\comport\tests\001-extension-loaded.phpt]PASS comport: extension is loaded and exposes its API [C:\php_comport\build\php-7.3.33\ext\comport\tests\001-extension-loaded.phpt] 
+TEST 2/10 [C:\php_comport\build\php-7.3.33\ext\comport\tests\002-open-errors.phpt]PASS comport_open(): invalid port names fail with a warning and return false [C:\php_comport\build\php-7.3.33\ext\comport\tests\002-open-errors.phpt] 
+TEST 3/10 [C:\php_comport\build\php-7.3.33\ext\comport\tests\003-argument-errors.phpt]PASS comport: wrong argument types and counts produce standard PHP warnings [C:\php_comport\build\php-7.3.33\ext\comport\tests\003-argument-errors.phpt] 
+TEST 4/10 [C:\php_comport\build\php-7.3.33\ext\comport\tests\004-php8-argument-errors.phpt]SKIP comport: wrong argument types and counts throw TypeError/ArgumentCountError on PHP 8+ [C:\php_comport\build\php-7.3.33\ext\comport\tests\004-php8-argument-errors.phpt] reason: PHP 8+ only (see 003 for PHP 7)
+TEST 5/10 [C:\php_comport\build\php-7.3.33\ext\comport\tests\005-port-info-no-pair.phpt]PASS comport_list(), comport_probe() and comport_last_error() work without an open port [C:\php_comport\build\php-7.3.33\ext\comport\tests\005-port-info-no-pair.phpt] 
+TEST 6/10 [C:\php_comport\build\php-7.3.33\ext\comport\tests\010-io-pair.phpt]PASS comport: write/read loopback through a virtual COM port pair (COMPORT_TEST_PORT_A <-> COMPORT_TEST_PORT_B) [C:\php_comport\build\php-7.3.33\ext\comport\tests\010-io-pair.phpt] 
+TEST 7/10 [C:\php_comport\build\php-7.3.33\ext\comport\tests\011-close-and-options.phpt]PASS comport: open/close semantics, busy port, aliases, reopening, prefix and automatic close [C:\php_comport\build\php-7.3.33\ext\comport\tests\011-close-and-options.phpt] 
+TEST 8/10 [C:\php_comport\build\php-7.3.33\ext\comport\tests\012-stress-loop.phpt]PASS comport: repeated open/write/read/close cycles do not leak memory [C:\php_comport\build\php-7.3.33\ext\comport\tests\012-stress-loop.phpt] 
+TEST 9/10 [C:\php_comport\build\php-7.3.33\ext\comport\tests\013-port-check-and-status.phpt]PASS comport: probe, list, last_error, status, purge, flush and open options on a COM pair [C:\php_comport\build\php-7.3.33\ext\comport\tests\013-port-check-and-status.phpt] 
+TEST 10/10 [C:\php_comport\build\php-7.3.33\ext\comport\tests\014-default-timeout.phpt]PASS comport: default read interval timeout is 20 ms; null keeps MAXDWORD; explicit 0 disables interval [C:\php_comport\build\php-7.3.33\ext\comport\tests\014-default-timeout.phpt] 
+=====================================================================
+Number of tests :   10                 9
+Tests skipped   :    1 ( 10.0%) --------
+Tests warned    :    0 (  0.0%) (  0.0%)
+Tests failed    :    0 (  0.0%) (  0.0%)
+Expected fail   :    0 (  0.0%) (  0.0%)
+Tests passed    :    9 ( 90.0%) (100.0%)
+---------------------------------------------------------------------
+Time taken      :    7 seconds
+=====================================================================
+
+==================== PHP 7.3.33 x64 TS ====================
+
+=====================================================================
+PHP         : C:\php_comport\build\php-7.3.33-x64\x64\Release_TS\php.exe 
+PHP_SAPI    : cli
+PHP_VERSION : 7.3.33
+ZEND_VERSION: 3.3.33
+PHP_OS      : WINNT - Windows NT DESKTOP-2R1TRAV 10.0 build 19044 (Windows 10) AMD64
+INI actual  : C:\php_comport\build\php-7.3.33-x64
+More .INIs  :   
+CWD         : C:\php_comport\build\php-7.3.33-x64
+Extra dirs  : 
+VALGRIND    : Not used
+=====================================================================
+Running selected tests.
+TEST 1/10 [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\001-extension-loaded.phpt]PASS comport: extension is loaded and exposes its API [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\001-extension-loaded.phpt] 
+TEST 2/10 [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\002-open-errors.phpt]PASS comport_open(): invalid port names fail with a warning and return false [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\002-open-errors.phpt] 
+TEST 3/10 [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\003-argument-errors.phpt]PASS comport: wrong argument types and counts produce standard PHP warnings [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\003-argument-errors.phpt] 
+TEST 4/10 [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\004-php8-argument-errors.phpt]SKIP comport: wrong argument types and counts throw TypeError/ArgumentCountError on PHP 8+ [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\004-php8-argument-errors.phpt] reason: PHP 8+ only (see 003 for PHP 7)
+TEST 5/10 [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\005-port-info-no-pair.phpt]PASS comport_list(), comport_probe() and comport_last_error() work without an open port [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\005-port-info-no-pair.phpt] 
+TEST 6/10 [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\010-io-pair.phpt]PASS comport: write/read loopback through a virtual COM port pair (COMPORT_TEST_PORT_A <-> COMPORT_TEST_PORT_B) [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\010-io-pair.phpt] 
+TEST 7/10 [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\011-close-and-options.phpt]PASS comport: open/close semantics, busy port, aliases, reopening, prefix and automatic close [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\011-close-and-options.phpt] 
+TEST 8/10 [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\012-stress-loop.phpt]PASS comport: repeated open/write/read/close cycles do not leak memory [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\012-stress-loop.phpt] 
+TEST 9/10 [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\013-port-check-and-status.phpt]PASS comport: probe, list, last_error, status, purge, flush and open options on a COM pair [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\013-port-check-and-status.phpt] 
+TEST 10/10 [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\014-default-timeout.phpt]PASS comport: default read interval timeout is 20 ms; null keeps MAXDWORD; explicit 0 disables interval [C:\php_comport\build\php-7.3.33-x64\ext\comport\tests\014-default-timeout.phpt] 
+=====================================================================
+Number of tests :   10                 9
+Tests skipped   :    1 ( 10.0%) --------
+Tests warned    :    0 (  0.0%) (  0.0%)
+Tests failed    :    0 (  0.0%) (  0.0%)
+Expected fail   :    0 (  0.0%) (  0.0%)
+Tests passed    :    9 ( 90.0%) (100.0%)
+---------------------------------------------------------------------
+Time taken      :    8 seconds
+=====================================================================

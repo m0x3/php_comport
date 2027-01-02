@@ -55,7 +55,7 @@ comport_set_parameters: yes
 comport_set_timeout: yes
 comport_write: yes
 comport_writeb: yes
-version: 0.4.1
+version: 0.5.0
 registered: comport_close, comport_flush, comport_last_error, comport_list, comport_open, comport_probe, comport_purge, comport_read, comport_readb, comport_set_flow_control, comport_set_lines, comport_set_parameters, comport_set_timeout, comport_status, comport_write, comport_writeb
 open parameters: port, options
 open required: 1

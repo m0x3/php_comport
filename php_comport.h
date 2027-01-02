@@ -6,7 +6,7 @@
 extern zend_module_entry comport_module_entry;
 # define phpext_comport_ptr &comport_module_entry
 
-# define PHP_COMPORT_VERSION "0.4.1"
+# define PHP_COMPORT_VERSION "0.5.0"
 
 # if defined(ZTS) && defined(COMPILE_DL_COMPORT)
 ZEND_TSRMLS_CACHE_EXTERN()
